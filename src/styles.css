@@ -1,0 +1,124 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+header {
+    background: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.register-btn {
+    background: #0056b3;
+    color: white;
+    border: none;
+    padding: 0.625rem 1rem;
+    border-radius: 0.3125rem;
+    cursor: pointer;
+}
+
+.menu-princ {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5vw;
+    background: white;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.menu-princ-text {
+    max-width: 50%;
+}
+
+.menu-princ h1, .hero-text h2 {
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.menu-princ img {
+    width: 30vw;
+    border-radius: 0.625rem;
+}
+
+.section-title {
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.pet-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    padding: 2vw;
+    scroll-behavior: smooth;
+    white-space: nowrap;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.pet-card {
+    background: white;
+    padding: 1vw;
+    border-radius: 0.625rem;
+    box-shadow: 0 0 0.625rem rgba(0, 0, 0, 0.1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 auto;
+    width: 20vw;
+}
+
+.pet-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.625rem;
+    transition: opacity 0.3s;
+}
+
+.pet-card .extra-images {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 0.5rem 0;
+}
+
+.pet-card .extra-images img {
+    width: 20%;
+    height: auto;
+    border-radius: 0.625rem;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: #343a40;
+    color: white;
+    max-width: 90%;
+    margin: 0 auto;
+}
+url(../../student-template/src/image.png)
