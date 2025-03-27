@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário</title>
+</head>
+<body>
+    <h1>Cadastrar Pet</h1>
+
+    <!-- Criacao dos forms que serao tratados por um servidor em Node.js -->
+    <form action="/submit" method="POST">
+        <h2>Informações Básicas</h2>
+
+        <label for="nome">Nome do Pet</label>
+        <input type="text" id="nome" placeholder="Nome do Pet">
+        
+        <label for="raca">Raça</label>
+        <input type="text" id="raca" placeholder="Raça do Pet">
+
+        <h2>Características Físicas</h2>
+
+        <label for="cor">Cor</label>
+        <input type="text" id="cor" placeholder="Cor predominante">
+
+        <label for="tamanho">Tamanho</label>
+        <select id="tamanho">
+            <option value="Selecione o tamanho">Selecione o tamanho</option>
+            <option value="Pequeno">Pequeno</option>
+            <option value="Médio">Médio</option>
+            <option value="Grande">Grande</option>
+        </select>
+
+        <label for="pelagem">Pelagem</label>
+        <input type="text" id="pelagem" placeholder="Tipo de pelagem">
+
+        <label for="descricao">Características Específicas</label>
+        <textarea id="descricao" placeholder="Descreva marcas, cicatrizes ou características únicas"></textarea>
+
+        <h2>Informações do Desaparecimento</h2>
+
+        <label for="data-desaparecimento">Data de Desaparecimento</label>
+        <input type="date" id="data-desaparecimento">
+
+        <label for="local-desaparecimento">Local de Desaparecimento</label>
+        <input type="text" id="local-desaparecimento" placeholder="Endereço ou referência">
+
+        <h2>Fotografias</h2>
+        <!-- Preciso encontrar uma forma mais bonita de fazer esta parte -->
+        <input type="file" id="fotografia" accept="image/png, image/jpeg">
+
+
+        <button type="reset">Cancelar</button><!-- Este botao deve levar para fora desta pagina-->
+        <button type="submit">Cadastrar Pet</button>
+
+
+    </form>
+
+    </body>
+</html>
