@@ -3,58 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/formulario-styles.css">
     <title>Formulário</title>
 </head>
 <body>
-    <h1>Cadastrar Pet</h1>
+    <div class="form-container">
+        <!-- Criacao dos forms que serao tratados por um servidor em Node.js -->
+        <h1 class="titulo">Cadastrar Pet</h1>
 
-    <!-- Criacao dos forms que serao tratados por um servidor em Node.js -->
-    <form action="/submit" method="POST">
-        <h2>Informações Básicas</h2>
+        <form action="/submit" method="POST">
 
-        <label for="nome">Nome do Pet</label>
-        <input type="text" id="nome" placeholder="Nome do Pet">
+            <div class="info-basicas">
+                <h2>Informações Básicas</h2>
+
+                <div class="nome-container">
+                    <label for="nome">Nome do Pet</label>
+                    <input type="text" id="nome" placeholder="Nome do Pet">             
+                </div>
+    
+                <div class="raca-container">
+                    <label for="raca">Raça</label>
+                    <input type="text" id="raca" placeholder="Raça do Pet">    
+                </div>
+            </div>
+
+            <div class="info-fisicas">
+                <h2 class="subtitulo">Características Físicas</h2>
+    
+                <div class="cor-container">
+                    <label for="cor">Cor</label>
+                    <input type="text" id="cor" placeholder="Cor predominante">        
+                </div>
+    
+                <div class="tamanho-container">
+                    <label for="tamanho">Tamanho</label>
+                    <select id="tamanho">
+                        <option value="Selecione o tamanho">Selecione o tamanho</option>
+                        <option value="Pequeno">Pequeno</option>
+                        <option value="Médio">Médio</option>
+                        <option value="Grande">Grande</option>
+                    </select>    
+                </div>
         
-        <label for="raca">Raça</label>
-        <input type="text" id="raca" placeholder="Raça do Pet">
+                <div class="pelagem-container">
+                    <label for="pelagem">Pelagem</label>
+                    <input type="text" id="pelagem" placeholder="Tipo de pelagem">
+    
+                </div>
+        
+                <div class="descricao-container">
+                    <label for="descricao">Características Específicas</label>
+                    <textarea id="descricao" placeholder="Descreva marcas, cicatrizes ou características únicas"></textarea>    
+                </div>
+            </div>
 
-        <h2>Características Físicas</h2>
+            <div class="info-desaparecimento">
+                <h2 class="subtitulo">Informações do Desaparecimento</h2>
 
-        <label for="cor">Cor</label>
-        <input type="text" id="cor" placeholder="Cor predominante">
+                <div class="data-container">
+                    <label for="data-desaparecimento">Data de Desaparecimento</label>
+                    <input type="date" id="data-desaparecimento">    
+                </div>
+        
+                <div class="local-container">
+                    <label for="local-desaparecimento">Local de Desaparecimento</label>
+                    <input type="text" id="local-desaparecimento" placeholder="Endereço ou referência">    
+                </div>
+            </div>
+            
+            <div class="info-foto">
+                <h2 class="subtitulo">Fotografias</h2>
+                <!-- Preciso encontrar uma forma mais bonita de fazer esta parte -->
+                <div class="foto-container">
+                    <input type="file" id="fotografia" accept="image/png, image/jpeg">
+                </div>
+            </div>
 
-        <label for="tamanho">Tamanho</label>
-        <select id="tamanho">
-            <option value="Selecione o tamanho">Selecione o tamanho</option>
-            <option value="Pequeno">Pequeno</option>
-            <option value="Médio">Médio</option>
-            <option value="Grande">Grande</option>
-        </select>
+        </form>
+    
+        
+        <div class="buttons">
+            <button id="button-cancelar" type="reset">Cancelar</button><!-- Este botao deve levar para fora da pagina-->
+            <button id="button-submit" type="submit">Cadastrar Pet</button>    
+        </div>    
 
-        <label for="pelagem">Pelagem</label>
-        <input type="text" id="pelagem" placeholder="Tipo de pelagem">
-
-        <label for="descricao">Características Específicas</label>
-        <textarea id="descricao" placeholder="Descreva marcas, cicatrizes ou características únicas"></textarea>
-
-        <h2>Informações do Desaparecimento</h2>
-
-        <label for="data-desaparecimento">Data de Desaparecimento</label>
-        <input type="date" id="data-desaparecimento">
-
-        <label for="local-desaparecimento">Local de Desaparecimento</label>
-        <input type="text" id="local-desaparecimento" placeholder="Endereço ou referência">
-
-        <h2>Fotografias</h2>
-        <!-- Preciso encontrar uma forma mais bonita de fazer esta parte -->
-        <input type="file" id="fotografia" accept="image/png, image/jpeg">
-
-
-        <button type="reset">Cancelar</button><!-- Este botao deve levar para fora desta pagina-->
-        <button type="submit">Cadastrar Pet</button>
-
-
-    </form>
+    </div>
 
     </body>
 </html>
