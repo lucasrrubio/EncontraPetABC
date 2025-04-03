@@ -1,75 +1,125 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EncontraPetAbc</title>
-    <link rel="stylesheet" href="styles/styles.css">
-</head>
-<body>
-    <header>
-        <nav>
-            <div class="logo">EncontraPetAbc</div>
-            <ul>
-                <li><a href="#">Início</a></li>
-                <li><a href="#">Perdidos</a></li>
-                <li><a href="#">Encontrados</a></li>
-            </ul>
-            <button class="register-btn">Registros</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EncontraPetABC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/globals.css" />
+    <link rel="stylesheet" href="/src/styleguide.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script src="/src/script.js"></script>
+  </head>
+  <body>
+    <div class="header-desktop">
+      <header class="header">
+        <div class="navegacao-logo">
+          <a href="/src/index.html">
+            <img class="logo" src="/src/img/logo.svg" alt="Logo EncontraPetABC" />
+          </a>
+        </div>
+        <nav class="menu-navegacao">
+          <a href="/src/perdidos.html" class="link-button">
+            <span class="text-wrapper">Perdidos</span>
+          </a>
+          <a href="/src/encontrados.html" class="link-button">
+            <span class="text-wrapper">Encontrados</span>
+          </a>
         </nav>
-    </header>
-    
-    <section class="menu-princ">
-        <div class="menu-princ-text">
-            <h1>Ajude Encontrar Pets Perdidos</h1>
-            <p>Conectamos pessoas que perderam seus pets com aqueles que podem ajudar a encontrá-los.</p>
-            <div class="menu-princ-buttons">
-                <button>Perdi um pet :(</button>
-                <button>Encontrei um pet!!!</button>
-            </div>
+        <a href="/src/registros.html" class="botao botao-primario">Registros</a>
+      </header>
+    </div>
+
+    <section class="hero-banner">
+      <div class="hero-banner-content">
+        <div class="mensagem-banner">
+          <div class="titulo-grande">
+            <h1>Ajude a <br /> Encontrar<br />pets Perdidos</h1>
+          </div>
+          <p class="descricao-banner">
+            Conectamos pessoas que perderam seus pets com aqueles que podem ajudar a encontrá-los.
+          </p>
+          <div class="acoes-banner">
+            <a href="/src/cadastro-perdido.html" class="botao botao-secundario" aria-label="Perdi um pet">
+              <span>Perdi um pet</span>
+              <img class="icone" src="/src/img/busca.svg" alt="" />
+            </a>
+            <a href="/src/cadastro-encontrado.html" class="botao botao-primario" aria-label="Encontrei um pet">
+              <span>Encontrei um pet</span>
+              <img class="icone" src="/src/img/mais.svg" alt="" />
+            </a>
+          </div>
         </div>
-        <div class="menu-princ-img">
-            <img src="images/criancagato.png" alt="Pessoa com pet">
-        </div>
+        <img class="imagem-banner" src="/src/img/salsicha.png" alt="Imagem de cachorro" />
+      </div>
     </section>
 
-    <section class="pets">
-        <h2>Encontrados Recentemente</h2>
-        <div class="pet-list">
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
+    <main class="conteudo">
+      <section class="secao-pets">
+        <div class="cabecalho-secao">
+          <h2 class="titulo-secao">Encontrados Recentemente</h2>
+          <div class="botao botao-secundario">
+            <span>Ver mais</span>
+            <img class="icone" src="/src/img/seta-direita.svg" alt="" />
+          </div>
         </div>
-    </section>
+        <div class="lista-cards" id="cards-encontrados"></div>
+      </section>
 
-    <section class="pets">
-        <h2>Perdidos Recentemente</h2>
-        <div class="pet-list">
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
-            <div class="pet-card"> <img src="images/image.png" alt="Gato"> <p>Nome desconhecido</p> </div>
+      <section class="secao-pets">
+        <div class="cabecalho-secao">
+          <h2 class="titulo-secao">Perdidos Recentemente</h2>
+          <div class="botao botao-secundario">
+            <span>Ver mais</span>
+            <img class="icone" src="/src/img/seta-direita.svg" alt="" />
+          </div>
         </div>
-    </section>
+        <div class="lista-cards" id="cards-perdidos"></div>
+      </section>
+    </main>
 
-    <footer>
-        <p>&copy; EncontraPetAbc | Todos os direitos reservados</p>
+    <footer class="footer">
+      <div class="info-footer">
+        <p class="direitos">© 2025 EncontraPetAbc. Todos os direitos reservados.</p>
+      </div>
     </footer>
-</body>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const dados = JSON.parse(localStorage.getItem("registros")) || [];
+
+        dados.forEach(pet => {
+          const card = document.createElement("div");
+          card.className = "card-pet";
+          card.innerHTML = `
+            <div class="imagem-card">
+              <img class="imagem-pet" src="${pet.imagem || 'img/imagem-default.png'}" alt="Imagem do pet" />
+            </div>
+            <div class="info-card">
+              <div class="nome-pet">${pet.nome}</div>
+              <div class="detalhes-pet">
+                <span class="tag">${pet.especie}</span>
+                <span class="tag">${pet.sexo}</span>
+              </div>
+              <div class="localizacao-hora">
+                <div class="local">
+                  <img class="icone" src="img/mapa.svg" alt="" />
+                  <span class="texto-local">${pet.local}</span>
+                </div>
+                <div class="tempo">
+                  <img class="icone" src="img/relogio.svg" alt="" />
+                  <span class="texto-tempo">${pet.horario}</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const destino = pet.tipo === "perdido" ? "cards-perdidos" : "cards-encontrados";
+          document.getElementById(destino)?.appendChild(card);
+        });
+      });
+    </script>
+  </body>
 </html>

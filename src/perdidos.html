@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pets Perdidos | EncontraPetABC</title>
+    <link rel="stylesheet" href="/src/globals.css" />
+    <link rel="stylesheet" href="/src/styleguide.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/perdidos.css" />
+    <script src="/src/script.js"></script>
+  </head>
+  <body>
+    <div class="header-desktop">
+      <header class="header">
+        <div class="navegacao-logo">
+          <a href="/src/index.html">
+            <img class="logo" src="/src/img/logo.svg" alt="Logo EncontraPetABC" />
+          </a>
+        </div>
+        <nav class="menu-navegacao">
+          <a href="/src/perdidos.html" class="link-button">
+            <span class="text-wrapper">Perdidos</span>
+          </a>
+          <a href="/src/encontrados.html" class="link-button">
+            <span class="text-wrapper">Encontrados</span>
+          </a>
+        </nav>
+        <a href="/src/registros.html" class="botao botao-primario">Registros</a>
+      </header>
+    </div>
+
+    <main class="conteudo">
+      <section class="secao-pets">
+        <div class="cabecalho-secao">
+          <h2 class="titulo-secao">Pets Perdidos</h2>
+        </div>
+
+        <div class="linha-acoes">
+          <input type="text" placeholder="Buscar por nome ou local..." class="input-busca" />
+          <button class="botao botao-secundario">Filtros</button>
+          <button class="botao botao-secundario">Ordenar por</button>
+          <a href="cadastro-perdido.html" class="botao botao-primario">Cadastrar novo pet</a>
+
+
+        </div>
+
+        <div class="lista-cards" id="cards-perdidos"></div>
+
+        <div class="estado-vazio" id="estado-vazio">
+          <p class="mensagem-vazio">Nenhum pet perdido foi encontrado até o momento.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="info-footer">
+        <p class="direitos">© 2025 EncontraPetAbc. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const dados = JSON.parse(localStorage.getItem("registros")) || [];
+        const container = document.getElementById("cards-perdidos");
+        const estadoVazio = document.getElementById("estado-vazio");
+
+        const perdidos = dados.filter(pet => pet.tipo === "perdido");
+
+        if (perdidos.length === 0) {
+          estadoVazio.style.display = "block";
+        } else {
+          estadoVazio.style.display = "none";
+          perdidos.forEach(pet => {
+            const card = document.createElement("div");
+            card.className = "card-pet";
+            card.innerHTML = `
+              <div class="imagem-card">
+                <img class="imagem-pet" src="${pet.imagem || 'img/imagem-default.png'}" alt="Imagem do pet" />
+              </div>
+              <div class="info-card">
+                <div class="nome-pet">${pet.nome}</div>
+                <div class="detalhes-pet">
+                  <span class="tag">${pet.especie}</span>
+                  <span class="tag">${pet.sexo}</span>
+                </div>
+                <div class="localizacao-hora">
+                  <div class="local">
+                    <img class="icone" src="img/mapa.svg" alt="" />
+                    <span class="texto-local">${pet.local}</span>
+                  </div>
+                  <div class="tempo">
+                    <img class="icone" src="img/relogio.svg" alt="" />
+                    <span class="texto-tempo">${pet.horario}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

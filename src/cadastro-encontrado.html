@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastrar Pet Encontrado</title>
+    <link rel="stylesheet" href="/src/globals.css" />
+    <link rel="stylesheet" href="/src/styleguide.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script src="/src/script.js" defer></script>
+  </head>
+  <body>
+    <main class="formulario-pet">
+      <div class="topo-formulario">
+        <a href="/src/encontrados.html" class="link-voltar">← Voltar para Encontrados</a>
+        <span class="criar-anuncio">Criar anúncio</span>
+      </div>
+
+      <h1 class="titulo-secao">Cadastrar Pet Encontrado</h1>
+
+      <form class="formulario">
+        <fieldset>
+          <legend>Informações básicas</legend>
+          <div class="grupo-duplo">
+            <select id="especie" name="especie" required>
+              <option disabled selected>Espécie</option>
+            </select>
+            <select id="sexo" name="sexo" required>
+              <option disabled selected>Sexo</option>
+            </select>
+          </div>
+          <input type="text" name="nome" placeholder="Nome (se souber)" />
+          <input type="text" name="descricao" placeholder="Descrição" />
+        </fieldset>
+
+        <!-- Foto -->
+        <fieldset class="upload-foto">
+          <legend>Foto do pet</legend>
+          <div class="upload-area">
+            <p><strong>Foto do pet</strong></p>
+            <p>Formatos permitidos: JPG, JPEG e PNG</p>
+            <p>Arraste e solte aqui, ou <label for="arquivo" class="selecione-arquivo">Selecione seu arquivo</label></p>
+            <input type="file" id="arquivo" hidden accept="image/png, image/jpeg" />
+            <div id="preview-imagem" class="preview-imagem"></div>
+          </div>
+        </fieldset>
+        
+
+        <fieldset>
+          <legend>Características físicas</legend>
+          <div class="grupo-duplo">
+            <select id="raca" name="raca">
+              <option disabled selected>Raça</option>
+            </select>
+            <select id="porte" name="porte">
+              <option disabled selected>Porte</option>
+            </select>
+          </div>
+          <div class="grupo-triplo">
+            <select id="cor-pelo" name="corPelo">
+              <option disabled selected>Cor predominante</option>
+            </select>
+            <select id="cor-olhos" name="corOlhos">
+              <option disabled selected>Cor dos olhos</option>
+            </select>
+            <select id="idade" name="idade">
+              <option disabled selected>Idade</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Onde foi encontrado -->
+        <fieldset>
+          <legend>Onde foi encontrado</legend>
+          <input type="text" name="endereco" placeholder="Endereço" />
+          <div class="grupo-duplo">
+            <input type="date" name="data" />
+            <input type="text" name="referencia" placeholder="Ponto de referência" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Informações de contato</legend>
+          <div class="grupo-duplo">
+            <input type="text" name="telefone" placeholder="Telefone com WhatsApp" />
+            <input type="text" name="tutor" placeholder="Seu nome" />
+          </div>
+          <input type="text" name="cpf" placeholder="CPF" />
+        </fieldset>
+
+        <div class="botoes-formulario">
+          <button type="button" class="botao botao-secundario">Cancelar</button>
+          <button type="submit" class="botao botao-primario">Salvar</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

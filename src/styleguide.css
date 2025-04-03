@@ -1,0 +1,115 @@
+
+:root {
+    --cor-primaria: #003459;
+    --cor-primaria-hover: #0078CD;
+    --cor-cinza-claro: #EBEEEF;
+    --cor-texto: #242a33;
+    --cor-branco: #ffffff;
+    --cor-cinza-texto: #4b4b4b;
+    --cor-tag: #e0ebff;
+  }
+  
+  body, input, button {
+    font-family: 'Poppins', 'Inter', sans-serif;
+  }
+  
+  .titulo-grande {
+    font-family: 'Inter', sans-serif;
+    font-size: 48px;
+    line-height: 68px;
+    font-weight: 800;
+    color: var(--cor-primaria);
+  }
+  
+  .titulo-secao {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--cor-primaria);
+  }
+  
+  .texto-descricao {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: var(--cor-cinza-texto);
+  }
+  
+  .texto-tag {
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    color: var(--cor-primaria);
+  }
+  
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 999px; /* Totalmente arredondado */
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  
+  .botao-primario {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    border: none;
+  }
+  
+  .botao-primario:hover {
+    background-color: var(--cor-primaria-hover);
+  }
+  
+  .botao-secundario {
+    background-color: transparent;
+    color: var(--cor-primaria);
+    border: 1.5px solid var(--cor-primaria);
+  }
+  
+  .botao-secundario:hover {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+  }
+  
+  .botao img,
+  .botao svg {
+    width: 20px;
+    height: 20px;
+  }  
+
+  .link-button {
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    color: var(--cor-primaria);
+    transition: color 0.3s ease;
+  }
+  
+  .link-button:hover {
+    color: var(--cor-primaria-hover);
+  }
+
+  .tag {
+    background-color: var(--cor-tag);
+    color: var(--cor-primaria);
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+  }
+  
+  .texto-secundario {
+    color: var(--cor-cinza-texto);
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
