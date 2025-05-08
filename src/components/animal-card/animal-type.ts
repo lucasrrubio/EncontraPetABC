@@ -1,20 +1,11 @@
-enum Sex {
-  MACHO = "Macho",
-  FEMEA = "Fêmea",
-}
-
-enum Species {
-  CACHORRO = "Cachorro",
-  GATO = "Gato",
-  PASSARO = "Pássaro",
-}
+import { Sex, Species } from "../../utils/enums";
 
 type Animal = {
   name: string,
   sex: Sex,
   species: Species,
   local: string,
-  date: any,
+  date: string,
 }
 
 export default Animal;

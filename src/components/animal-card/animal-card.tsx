@@ -1,16 +1,26 @@
-import React from 'react'
+import { Clock, Dot, MapPin } from 'lucide-react';
 import Animal from './animal-type';
 
 const AnimalCard = ({name, sex, species, local, date}: Animal) => {
   return (
-    <div className='card'>
+    <div className='flex flex-nowrap flex-col gap-4 p-4 w-1/5 max-w-3xs rounded-lg bg-gray-100 shadow-lg '>
       <img src="" alt={`foto de ${name}`} />
-      <div>
-        <h1>{name}</h1>
-        <p>{species} - {sex}</p>
-        <div>
-          <p>{local}</p>
-          <p>{date}</p>
+      <div className='flex flex-nowrap flex-col gap-1 size-full'>
+        <h1 className='text-gray-900 font-bold leading-6'>{name}</h1>
+        <div className='flex flex-nowrap flex-row items-center *:text-gray-500 *:text-xs *:font-medium'>
+          <p>{species}</p>
+          <Dot />
+          <p>{sex}</p>
+        </div>
+        <div className='flex flex-wrap flex-row justify-between *:flex *:flex-nowrap *:flex-row *:gap-1 *:items-center *:text-gray-900'>
+          <div>
+            <MapPin size={16} color='#667479'/>
+            <p>{local}</p>
+          </div>
+          <div>
+            <Clock size={16} color='#667479'/>
+            <p>{date}</p>
+          </div>
         </div>
       </div>
     </div>
