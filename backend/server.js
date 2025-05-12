@@ -1,19 +1,11 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const animaisRoutes = require('./routes/animais');
-const donosRoutes = require('./routes/donos');
-const encontradoresRoutes = require('./routes/encontradores');
-const publicacoesRoutes = require('./routes/publicacoes');
 require('dotenv').config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use('/api/animais', animaisRoutes);
-app.use('/api/donos', donosRoutes);
-app.use('/api/encontradores', encontradoresRoutes);
-app.use('/api/publicacoes', publicacoesRoutes);
 
 const PORT = process.env.PORT || 5000;
 
@@ -28,8 +20,13 @@ mongoose.connect(process.env.MONGO_URI, {
 // Rotas
 const animaisRoutes = require('./routes/animais');
 app.use('/api/animais', animaisRoutes);
+const donosRoutes = require('./routes/donos');
+app.use('/api/donos', donosRoutes);
+const encontradoresRoutes = require('./routes/encontradores');
+app.use('/api/encontradores', encontradoresRoutes);
+const publicacoesRoutes = require('./routes/publicacoes');
+app.use('/api/publicacoes', publicacoesRoutes);
 
-// TODO: adicionar outras rotas (donos, encontradores, publicações)
 
 app.get('/', (req, res) => {
   res.send('API Encontra Pet ABC funcionando!');
