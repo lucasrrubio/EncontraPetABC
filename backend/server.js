@@ -1,7 +1,97 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const cors = require('cors');
+const animaisRoutes = require('./routes/animais');
+const contatosRoutes = require('./routes/contatos');
+const cors = require('cors'); // Para que serve isso???
 require('dotenv').config();
+
+
+// TESTES 
+// IMPORTAÇÃO DE SCHEMAS
+
+const Contato = require('./models/Contato');
+const Publicacao = require('./models/Publicacao');
+const Animal = require('./models/Animal');
+
+// CONECTAR-SE AO MONGODB
+
+mongoose.connect(process.env.MONGO_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(async () => {
+  console.log('Conectado ao MongoDB para povoamento')
+
+  // Limpa o banco antes de popular
+  await Animal.deleteMany({});
+  await Contato.deleteMany({});
+  await Publicacao.deleteMany({});
+
+    // Criação de contatos
+  const contato1 = await Contato.create({
+    nome: "Maria Silva",
+    telefone: "11999998888",
+    CPF: "123.456.789-00"
+  });
+
+  const contato2 = await Contato.create({
+    nome: "João Souza",
+    telefone: "11888887777",
+    CPF: "987.654.321-00"
+  });
+
+  // Criação de publicações
+  const pub1 = await Publicacao.create({
+    status: "perdido"
+  });
+
+  const pub2 = await Publicacao.create({
+    status: "encontrado"
+  });
+
+  // Criação de animais
+  const animal1 = await Animal.create({
+    especie: "cachorro",
+    raca: "Labrador",
+    genero: "macho",
+    nome: "Thor",
+    cor: "preto",
+    corDosOlhos: "castanho",
+    porte: "grande",
+    descricao: "Muito amigável, atende por 'Thor'",
+    idade: 5,
+    dataDesaparecimento: new Date("2025-05-01"),
+    localDesaparecimento: "Parque Ibirapuera, São Paulo",
+    pontoDeReferencia: "Próximo ao lago",
+    fotografias: ["https://exemplo.com/foto1.jpg"],
+    contato: contato1._id,
+    publicacao: [pub1._id]
+  });
+
+  const animal2 = await Animal.create({
+    especie: "gato",
+    raca: "Siamês",
+    genero: "fêmea",
+    nome: "Luna",
+    cor: "bege",
+    corDosOlhos: "azul",
+    porte: "pequeno",
+    descricao: "Usa coleira azul com pingente de estrela",
+    idade: 2,
+    dataDesaparecimento: new Date("2025-04-25"),
+    localDesaparecimento: "Rua Gaivota, Moema",
+    pontoDeReferencia: "Perto da padaria Bella Paulista",
+    fotografias: ["https://exemplo.com/foto2.jpg"],
+    contato: contato2._id,
+    publicacao: [pub2._id]
+  });
+
+  console.log("Banco de dados populado com sucesso!");
+
+})
+.catch(err => {
+  console.error("Erro ao conectar ao MongoDB:", err);
+})
 
 const app = express();
 app.use(cors());
@@ -17,15 +107,10 @@ mongoose.connect(process.env.MONGO_URI, {
 .then(() => console.log('Conectado ao MongoDB'))
 .catch(err => console.error('Erro na conexão:', err));
 
+
 // Rotas
-const animaisRoutes = require('./routes/animais');
-app.use('/api/animais', animaisRoutes);
-const donosRoutes = require('./routes/donos');
-app.use('/api/donos', donosRoutes);
-const encontradoresRoutes = require('./routes/encontradores');
-app.use('/api/encontradores', encontradoresRoutes);
-const publicacoesRoutes = require('./routes/publicacoes');
-app.use('/api/publicacoes', publicacoesRoutes);
+app.use('/animais', animaisRoutes);
+app.use('/contatos', contatosRoutes);
 
 
 app.get('/', (req, res) => {
@@ -33,5 +118,5 @@ app.get('/', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
+  console.log(`Servidor rodando na porta ${PORT}`); //5000
 });

@@ -1,3 +1,5 @@
+// Este arquivo está inutilizado no momento
+
 const express = require('express');
 const router = express.Router();
 const Publicacao = require('../models/Publicacao');
