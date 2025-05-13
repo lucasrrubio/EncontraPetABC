@@ -16,7 +16,7 @@ function App() {
         </Button>
       </div>
       <Routes>
-
+        <Route path='*' />
       </Routes>
       <Footer/>
     </BrowserRouter>
