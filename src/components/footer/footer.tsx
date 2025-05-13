@@ -1,14 +1,10 @@
-import { PropsWithChildren } from "react";
+type props = React.ComponentProps<'footer'>;
 
-type props = {
-  children?: React.FC,
-}
-
-const Footer = ({children}: PropsWithChildren<props>) => {
+const Footer = ({children, ...props}: props) => {
   return (
-    <footer className='flex flex-nowrap flex-row py-10 px-30 w-screen bg-slate-200 *:w-full *:text-zinc-500 *:font-medium'>
+    <footer className='flex flex-nowrap flex-row py-10 px-30 w-screen *:w-full *:text-zinc-500 *:font-medium' {...props}>
       {children}
-      <p className=''>
+      <p>
         © 2025 EncontraPetABC. Todos os direitos reservados.
       </p>
     </footer>
