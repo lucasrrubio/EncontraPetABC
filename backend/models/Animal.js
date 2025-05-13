@@ -1,18 +1,21 @@
 const mongoose = require('mongoose');
 
 const animalSchema = new mongoose.Schema({
-  especie: String,
+  especie: String, 
   raca: String,
+  genero: String,
   nome: String,
   cor: String,
-  tamanho: String,
-  pelagem: String,
-  caracteristicas: String,
+  corDosOlhos: String,
+  porte: String,
+  descricao: String,
   dataDesaparecimento: Date,
   localDesaparecimento: String,
-  fotografias: [String],
-  dono: { type: mongoose.Schema.Types.ObjectId, ref: 'Dono' },
-  encontrador: { type: mongoose.Schema.Types.ObjectId, ref: 'Encontrador', default: null },
+  pontoDeReferencia: String,
+  idade: Number,
+  fotografias: String,
+  
+  contato: { type: mongoose.Schema.Types.ObjectId, ref: 'Contato' },
   publicacao: { type: mongoose.Schema.Types.ObjectId, ref: 'Publicacao' }
 });
 
