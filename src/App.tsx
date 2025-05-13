@@ -4,16 +4,22 @@ import { Sex, Species, Variants } from './utils/enums'
 import AnimalCard from './components/animal-card/animal-card'
 import Button from './components/button/button'
 import Footer from './components/footer/footer'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 function App() {
   return (
-    <div>
-      <AnimalCard name="Louro" sex={Sex.MACHO} species={Species.PASSARO} local='Santo André, SP' date="Há 10 horas" />
-      <Button variant={Variants.PRIMARY} text = "Ver mais">
-        <X size={16}/>
-      </Button>
+    <BrowserRouter>
+      <div className='border-2 border-purple-800 border-dashed'>  
+        <AnimalCard name="Louro" sex={Sex.MACHO} species={Species.PASSARO} local='Santo André, SP' date="Há 10 horas" />
+        <Button variant={Variants.PRIMARY} text = "Ver mais">
+          <X size={16}/>
+        </Button>
+      </div>
+      <Routes>
+
+      </Routes>
       <Footer/>
-    </div>
+    </BrowserRouter>
   )
 }
 
