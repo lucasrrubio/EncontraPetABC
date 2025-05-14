@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const multer = require('multer');
+const path = require('path');
 const animaisRoutes = require('./routes/animais');
 const contatosRoutes = require('./routes/contatos');
 const publicacoesRoutes = require('./routes/publicacoes')
@@ -130,10 +131,23 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
-app.post('/imagens', upload.single("image") ,(req, res) => {
-  console.log(req.file);
+app.post('/animais/:id/foto', upload.single("image"), async (req, res) => {
+  try {
+    const animal = await Animal.findById(req.params.id);
+    if (!animal) return res.status(404).json({ error: 'Animal não encontrado' });
+
+    const imageUrl = `${req.protocol}://${req.get('host')}/imagens/${req.file.filename}`;
+    animal.fotografias.push(imageUrl);
+    await animal.save();
+
+    res.status(200).json({ message: 'Imagem salva', url: imageUrl });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Erro ao enviar imagem' });
+  }
 });
 
+// ENTRADA PADRÃO
 app.get('/', (req, res) => {
   res.send('API Encontra Pet ABC funcionando!');
 });

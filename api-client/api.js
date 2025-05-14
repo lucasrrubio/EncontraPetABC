@@ -1,5 +1,5 @@
 // src/api.js
-const BASE_URL = 'http://localhost:5000'; // ajuste se necessário
+const BASE_URL = 'http://localhost:5000';
 
 // ——— ANIMAIS ———
 export async function getAnimaisPerdidos(page = 0) {
@@ -184,5 +184,17 @@ export async function createPublicacao(data) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
   });
+  return res.json();
+}
+
+export async function uploadAnimalImage(animalId, file) {
+  const formData = new FormData();
+  formData.append('image', file);
+
+  const res = await fetch(`${BASE_URL}/animais/${animalId}/foto`, {
+    method: 'POST',
+    body: formData
+  });
+
   return res.json();
 }
