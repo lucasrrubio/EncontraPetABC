@@ -4,11 +4,11 @@ type props = React.ComponentProps<"input"> & {
     label: string,
 }
 
-const Input = ({label, name, type, ...props}: props) => {
+const Input = ({label, name, type = 'text', ...props}: props) => {
   return (
-    <div className='flex flex-nowrap flex-col w-full *:text-sm *:font-medium *:leading-5'>
-        <label htmlFor={name} className=''>{label}</label>
-        <input id={name} type={type} {...props} className='px-7 py-4 text-gray-400 bg-transparent rounded-lg outline outline-gray-400' />
+    <div className='flex flex-nowrap flex-col gap-1 w-full *:text-sm *:font-medium *:leading-5 *:text-gray-900'>
+        <label htmlFor={name}>{label}</label>
+        <input id={name} type={type} {...props} className='px-7 py-4 bg-transparent rounded-lg outline outline-gray-400' />
     </div>
   )
 }
