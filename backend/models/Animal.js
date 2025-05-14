@@ -11,7 +11,7 @@ const animalSchema = new mongoose.Schema({
   corDosOlhos: { type: String },
   porte: { type: String, enum: ['pequeno', 'médio', 'grande'], required: true },
   descricao: { type: String },
-  idade: { type: Number, min: 0 },
+  idade: { type: String },
   dataDesaparecimento: { type: Date },
   localDesaparecimento: { type: String },
   pontoDeReferencia: { type: String },
