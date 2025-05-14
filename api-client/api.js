@@ -172,7 +172,7 @@ export async function deleteContato(id) {
 }
 
 // ——— PUBLICAÇÕES ———
-// Acho que essas funcoes nao vao ter utilidade nenhuma
+// Acho que essa funcao nao vai ter utilidade nenhuma
 export async function getPublicacoes() {
   const res = await fetch(`${BASE_URL}/publicacoes`);
   return res.json();

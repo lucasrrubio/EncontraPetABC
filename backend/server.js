@@ -1,5 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const multer = require('multer');
 const animaisRoutes = require('./routes/animais');
 const contatosRoutes = require('./routes/contatos');
 const publicacoesRoutes = require('./routes/publicacoes')
@@ -17,7 +18,8 @@ const Contato = require('./models/Contato');
 const Publicacao = require('./models/Publicacao');
 const Animal = require('./models/Animal');
 
-// CONECTAR-SE AO MONGODB
+// CONECTAR-SE AO MONGODB POPULANDO COM EXEMPLOS TESTES
+// REMOVER ESTA PARTE PARA O CODIGO FINAL
 
 mongoose.connect(process.env.MONGO_URI, {
   useNewUrlParser: true,
@@ -115,6 +117,22 @@ app.use('/animais', animaisRoutes);
 app.use('/contatos', contatosRoutes);
 app.use('/publicacoes', publicacoesRoutes);
 
+// HANDLE IMAGES UPLOADING
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, './imagens')
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
+    cb(null, file.fieldname + '-' + uniqueSuffix)
+  }
+});
+
+const upload = multer({ storage: storage });
+
+app.post('/imagens', upload.single("image") ,(req, res) => {
+  console.log(req.file);
+});
 
 app.get('/', (req, res) => {
   res.send('API Encontra Pet ABC funcionando!');

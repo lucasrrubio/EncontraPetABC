@@ -15,7 +15,7 @@ const animalSchema = new mongoose.Schema({
   dataDesaparecimento: { type: Date },
   localDesaparecimento: { type: String },
   pontoDeReferencia: { type: String },
-  fotografias: [{ type: String }],
+  fotografias: [{ type: String }], // URL das fotos
   
   contato: { type: mongoose.Schema.Types.ObjectId, ref: 'Contato', required: true },
   publicacao: { type: mongoose.Schema.Types.ObjectId, ref: 'Publicacao', required: true }
