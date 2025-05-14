@@ -1,10 +1,8 @@
-// Este arquivo está inutilizado no momento
-
 const express = require('express');
 const router = express.Router();
 const Publicacao = require('../models/Publicacao');
 
-// GET todas as publicações
+// GET todas as publicações // Está inutlizada
 router.get('/', async (req, res) => {
   const publicacoes = await Publicacao.find();
   res.json(publicacoes);

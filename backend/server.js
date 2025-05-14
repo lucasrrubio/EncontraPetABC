@@ -2,9 +2,13 @@ const express = require('express');
 const mongoose = require('mongoose');
 const animaisRoutes = require('./routes/animais');
 const contatosRoutes = require('./routes/contatos');
+const publicacoesRoutes = require('./routes/publicacoes')
 const cors = require('cors'); // Para que serve isso???
 require('dotenv').config();
 
+const app = express();
+app.use(cors());
+app.use(express.json());
 
 // TESTES 
 // IMPORTAÇÃO DE SCHEMAS
@@ -29,9 +33,9 @@ mongoose.connect(process.env.MONGO_URI, {
 
     // Criação de contatos
   const contato1 = await Contato.create({
-    nome: "Maria Silva",
-    telefone: "11999998888",
-    CPF: "123.456.789-00"
+    nome: "Fulana da Silva",
+    telefone: "11922223333",
+    CPF: "111.222.333-00"
   });
 
   const contato2 = await Contato.create({
@@ -93,9 +97,7 @@ mongoose.connect(process.env.MONGO_URI, {
   console.error("Erro ao conectar ao MongoDB:", err);
 })
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+
 
 const PORT = process.env.PORT || 5000;
 
@@ -111,6 +113,7 @@ mongoose.connect(process.env.MONGO_URI, {
 // Rotas
 app.use('/animais', animaisRoutes);
 app.use('/contatos', contatosRoutes);
+app.use('/publicacoes', publicacoesRoutes);
 
 
 app.get('/', (req, res) => {

@@ -1,7 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const Contato = require('../models/Contato');
-const Animal = require('../models/Animal')
+const Animal = require('../models/Animal');
+const Publicacao = require('../models/Publicacao')
 
 // GET todos
 router.get('/', async (req, res) => {
@@ -14,25 +15,6 @@ router.get('/:id', async (req, res) => {
   const contato = await Contato.findById(req.params.id);
   if (!contato) return res.status(404).json({ error: 'Contato não encontrado' });
   res.json(contato);
-});
-
-// POST
-router.post('/', async (req, res) => {
-  const contato = new Contato(req.body);
-  await contato.save();
-  res.status(201).json(contato);
-});
-
-// PUT
-router.put('/:id', async (req, res) => {
-  const contato = await Contato.findByIdAndUpdate(req.params.id, req.body, { new: true });
-  res.json(contato);
-});
-
-// DELETE
-router.delete('/:id', async (req, res) => {
-  await Contato.findByIdAndDelete(req.params.id);
-  res.json({ message: 'Contato removido com sucesso' });
 });
 
 // GET /contatos/:id/animais-perdidos
@@ -74,6 +56,42 @@ router.get('/:id/animais-encontrados', async (req, res) => {
     res.json(encontrados);
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+// POST // Nem sei se precisa dessa parte
+router.post('/', async (req, res) => {
+  const contato = new Contato(req.body);
+  await contato.save();
+  res.status(201).json(contato);
+});
+
+// PUT
+router.put('/:id', async (req, res) => {
+  const contato = await Contato.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(contato);
+});
+
+// DELETE /contatos/:id
+router.delete('/:id', async (req, res) => {
+  try {
+    // 1) Busca todos os animais ligados a este contato
+    const animais = await Animal.find({ contato: req.params.id });
+
+    // 2) Para cada animal, apaga publicação e depois o animal
+    for (const animal of animais) {
+      await Publicacao.findOneAndDelete({ animal: animal._id });
+      await Animal.findByIdAndDelete(animal._id);
+    }
+
+    // 3) Por fim, apaga o contato
+    const contato = await Contato.findByIdAndDelete(req.params.id);
+    if (!contato) return res.status(404).json({ error: 'Contato não encontrado' });
+
+    res.json({ message: 'Contato, animais e publicações deletados com sucesso' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ erro: err.message });
   }
 });
 
