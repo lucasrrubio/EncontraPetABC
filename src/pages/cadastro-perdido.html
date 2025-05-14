@@ -37,7 +37,7 @@
             <p><strong>Foto do pet</strong></p>
             <p>Formatos permitidos: JPG, JPEG e PNG</p>
             <p>Arraste e solte aqui, ou <label for="arquivo" class="selecione-arquivo">Selecione seu arquivo</label></p>
-            <input type="file" id="arquivo" accept="image/png, image/jpeg" hidden />
+            <input type="file" id="arquivo" enctype="multipart/form-data" accept="image/png, image/jpeg" hidden />
             <div id="preview-imagem" class="preview-imagem"></div>
           </div>
         </fieldset>
