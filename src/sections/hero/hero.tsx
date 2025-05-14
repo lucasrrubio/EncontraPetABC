@@ -5,7 +5,7 @@ import { Variants } from '../../utils/enums'
 
 const Hero = () => {
   return (
-    <section className='flex flex-wrap flex-row gap-5 justify-around bg-slate-200 rounded-b-4xl items-center'>
+    <section className='flex flex-wrap flex-row gap-5 justify-around items-center bg-slate-200 rounded-b-4xl'>
       <div className='flex flex-nowrap flex-col gap-15 size-fit'>
         <div className='flex flex-nowrap flex-col gap-5'>
           <h1 className='text-6xl font-extrabold leading-17 text-sky-950'>
