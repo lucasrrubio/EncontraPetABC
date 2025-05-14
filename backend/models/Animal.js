@@ -18,8 +18,8 @@ const animalSchema = new mongoose.Schema({
   fotografias: [{ type: String }],
   
   contato: { type: mongoose.Schema.Types.ObjectId, ref: 'Contato', required: true },
-  publicacao: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Publicacao' }]
-
+  publicacao: { type: mongoose.Schema.Types.ObjectId, ref: 'Publicacao', required: true }
+  //alterei a obrigatoriedade de publicacao
 });
 
 module.exports = mongoose.model('Animal', animalSchema);

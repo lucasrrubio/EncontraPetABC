@@ -59,7 +59,7 @@ router.get('/:id/animais-encontrados', async (req, res) => {
   }
 });
 
-// POST // Nem sei se precisa dessa parte
+// POST // Nem sei se precisa dessa parte // Endpoint nao testado
 router.post('/', async (req, res) => {
   const contato = new Contato(req.body);
   await contato.save();

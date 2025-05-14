@@ -18,7 +18,7 @@ router.get('/perdidos', async (req, res) => {
       .limit(animaisPerPage);
 
     const filtrado = animais.filter(a =>
-      a.publicacao.some(p => p.status === 'perdido')
+      a.publicacao && a.publicacao.status === 'perdido'
     );
     
     res.json(filtrado);
@@ -41,7 +41,7 @@ router.get('/encontrados', async (req, res) => {
       .limit(animaisPerPage);
 
     const filtrado = animais.filter(a =>
-      a.publicacao.some(p => p.status === 'encontrado')
+      a.publicacao && a.publicacao.status === 'encontrado'
     );
 
     res.json(filtrado);
@@ -84,7 +84,7 @@ router.post('/', async (req, res) => {
     const novoAnimal = new Animal({
       ...dadosAnimal,
       contato: contatoSalvo._id,
-      publicacao: [publicacaoSalva._id]
+      publicacao: publicacaoSalva._id
     });
 
     const animalSalvo = await novoAnimal.save();

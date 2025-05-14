@@ -69,7 +69,7 @@ mongoose.connect(process.env.MONGO_URI, {
     pontoDeReferencia: "Próximo ao lago",
     fotografias: ["https://exemplo.com/foto1.jpg"],
     contato: contato1._id,
-    publicacao: [pub1._id]
+    publicacao: pub1._id
   });
 
   const animal2 = await Animal.create({
@@ -87,7 +87,7 @@ mongoose.connect(process.env.MONGO_URI, {
     pontoDeReferencia: "Perto da padaria Bella Paulista",
     fotografias: ["https://exemplo.com/foto2.jpg"],
     contato: contato2._id,
-    publicacao: [pub2._id]
+    publicacao: pub2._id
   });
 
   console.log("Banco de dados populado com sucesso!");
