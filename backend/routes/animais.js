@@ -6,11 +6,16 @@ const Publicacao = require('../models/Publicacao');
 
 // GET perdidos
 router.get('/perdidos', async (req, res) => {
+  const page = req.query.p || 0;
+  const animaisPerPage = 8;
+
   try {
     const animais = await Animal.find()
       .populate('contato')
       .populate('publicacao')
-      .sort({ createdAt: -1 });
+      .sort({ createdAt: -1 })
+      .skip(page * animaisPerPage)
+      .limit(animaisPerPage);
 
     const filtrado = animais.filter(a =>
       a.publicacao.some(p => p.status === 'perdido')
@@ -24,11 +29,16 @@ router.get('/perdidos', async (req, res) => {
 
 // GET encontrados
 router.get('/encontrados', async (req, res) => {
+  const page = req.query.p || 0;
+  const animaisPerPage = 8;
+
   try {
     const animais = await Animal.find()
       .populate('contato')
       .populate('publicacao')
-      .sort({ createdAt: -1 });
+      .sort({ createdAt: -1 })
+      .skip(page * animaisPerPage)
+      .limit(animaisPerPage);
 
     const filtrado = animais.filter(a =>
       a.publicacao.some(p => p.status === 'encontrado')
