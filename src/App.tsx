@@ -11,8 +11,9 @@ function App() {
     <BrowserRouter>
       <div className='border-2 border-purple-800 border-dashed'>  
         <AnimalCard name="Louro" sex={Sex.MACHO} species={Species.PASSARO} local='Santo André, SP' date="Há 10 horas" />
-        <Button variant={Variants.PRIMARY} text = "Ver mais">
+        <Button variant={Variants.DESTRUCTIVE}>
           <X size={16}/>
+          Ver mais
         </Button>
       </div>
       <Routes>
