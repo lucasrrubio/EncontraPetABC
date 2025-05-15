@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector("form");
+
+  // Só executa a lógica de formulário se a página contiver um formulário
+  if (!form) return;
+
   const especieSelect = document.getElementById("especie");
   const sexoSelect = document.getElementById("sexo");
   const racaSelect = document.getElementById("raca");
@@ -8,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const idadeSelect = document.getElementById("idade");
   const inputArquivo = document.getElementById("arquivo");
   const previewContainer = document.getElementById("preview-imagem");
-  const form = document.querySelector("form");
 
   const opcoes = {
     especie: ["Cachorro", "Gato", "Passarinho"],
@@ -73,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
           canvas.height = img.height * proporcao;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.8)); // qualidade 80%
+          resolve(canvas.toDataURL("image/jpeg", 0.8));
         };
         img.src = e.target.result;
       };
@@ -81,48 +85,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (form) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-      const formData = new FormData(form);
-      const arquivo = inputArquivo?.files[0];
+    const formData = new FormData(form);
+    const arquivo = inputArquivo?.files[0];
 
-      const pet = {
-        tipo: window.location.href.includes("encontrado") ? "encontrado" : "perdido",
-        especie: especieSelect.value,
-        sexo: sexoSelect.value,
-        nome: formData.get("nome") || "",
-        descricao: formData.get("descricao") || "",
-        imagem: "",
-        raca: racaSelect.value,
-        porte: porteSelect.value,
-        corPelo: corPeloSelect.value,
-        corOlhos: corOlhosSelect.value,
-        idade: idadeSelect.value,
-        local: formData.get("endereco") || "",
-        referencia: formData.get("referencia") || "",
-        data: formData.get("data") || "",
-        horario: new Date().toLocaleString("pt-BR"),
-        telefone: formData.get("telefone") || "",
-        tutor: formData.get("tutor") || "",
-        cpf: formData.get("cpf") || ""
-      };
+    const pet = {
+      tipo: window.location.href.includes("encontrado") ? "encontrado" : "perdido",
+      especie: especieSelect.value,
+      sexo: sexoSelect.value,
+      nome: formData.get("nome") || "",
+      descricao: formData.get("descricao") || "",
+      imagem: "",
+      raca: racaSelect.value,
+      porte: porteSelect.value,
+      corPelo: corPeloSelect.value,
+      corOlhos: corOlhosSelect.value,
+      idade: idadeSelect.value,
+      local: formData.get("endereco") || "",
+      referencia: formData.get("referencia") || "",
+      data: formData.get("data") || "",
+      horario: new Date().toLocaleString("pt-BR"),
+      telefone: formData.get("telefone") || "",
+      tutor: formData.get("tutor") || "",
+      cpf: formData.get("cpf") || ""
+    };
 
-      try {
-        if (arquivo && arquivo.type.startsWith("image/")) {
-          pet.imagem = await redimensionarImagem(arquivo);
-        }
-
-        const registros = JSON.parse(localStorage.getItem("registros")) || [];
-        registros.push(pet);
-        localStorage.setItem("registros", JSON.stringify(registros));
-
-        window.location.href = pet.tipo === "perdido" ? "perdidos.html" : "encontrados.html";
-      } catch (err) {
-        alert("Erro ao salvar o pet. Tente novamente.");
-        console.error(err);
+    try {
+      if (arquivo && arquivo.type.startsWith("image/")) {
+        pet.imagem = await redimensionarImagem(arquivo);
       }
-    });
-  }
+
+      const registros = JSON.parse(localStorage.getItem("registros")) || [];
+      registros.push(pet);
+      localStorage.setItem("registros", JSON.stringify(registros));
+
+      window.location.href = pet.tipo === "perdido" ? "perdidos.html" : "encontrados.html";
+    } catch (err) {
+      alert("Erro ao salvar o pet. Tente novamente.");
+      console.error(err);
+    }
+  });
 });
