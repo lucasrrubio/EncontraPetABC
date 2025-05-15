@@ -92,6 +92,32 @@ router.get('/:id/imagens', async (req, res) => {
   }
 });
 
+// GET para visualizar uma imagem específica do animal
+router.get('/:id/imagens/:nomeImagem', async (req, res) => {
+  try {
+    const { id, nomeImagem } = req.params;
+
+    // Encontra o animal pelo ID
+    const animal = await Animal.findById(id);
+    if (!animal) {
+      return res.status(404).json({ error: 'Animal não encontrado' });
+    }
+
+    // Verifica se a imagem está associada ao animal
+    if (!animal.fotografias.includes(nomeImagem)) {
+      return res.status(404).json({ error: 'Imagem não encontrada no animal' });
+    }
+
+    // Envia a imagem diretamente do servidor
+    const caminhoImagem = path.join(__dirname, '../imagens', nomeImagem);
+    res.sendFile(caminhoImagem);
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Erro ao visualizar imagem' });
+  }
+});
+
 // POST - criar novo animal com upload de imagens
 router.post('/', upload.array('fotografias', 5), async (req, res) => {
   try {
