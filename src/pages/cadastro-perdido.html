@@ -4,15 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cadastrar Pet Perdido</title>
-    <link rel="stylesheet" href="/src/globals.css" />
-    <link rel="stylesheet" href="/src/styleguide.css" />
-    <link rel="stylesheet" href="/src/style.css" />
-    <script defer src="/src/script.js"></script>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="styleguide.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+    <script defer src="cadastro-perdido-script.js"></script>
   </head>
   <body>
     <main class="formulario-pet">
       <div class="topo-formulario">
-        <a href="/src/perdidos.html" class="link-voltar">← Voltar para Perdidos</a>
+        <a href="perdidos.html" class="link-voltar">← Voltar para Perdidos</a>
         <span class="criar-anuncio">Criar anúncio</span>
       </div>
 
@@ -36,7 +37,7 @@
             <p><strong>Foto do pet</strong></p>
             <p>Formatos permitidos: JPG, JPEG e PNG</p>
             <p>Arraste e solte aqui, ou <label for="arquivo" class="selecione-arquivo">Selecione seu arquivo</label></p>
-            <input type="file" id="arquivo" accept="image/png, image/jpeg" hidden />
+            <input type="file" id="arquivo" enctype="multipart/form-data" accept="image/png, image/jpeg" hidden />
             <div id="preview-imagem" class="preview-imagem"></div>
           </div>
         </fieldset>
