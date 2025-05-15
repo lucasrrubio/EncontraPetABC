@@ -1,8 +1,24 @@
 const express = require('express');
 const router = express.Router();
+const path = require('path');
+const multer = require('multer');
+const fs = require('fs');
 const Animal = require('../models/Animal');
 const Contato = require('../models/Contato');
 const Publicacao = require('../models/Publicacao');
+
+// Configuração do multer para salvar imagens na pasta /imagens
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, path.join(__dirname, '../imagens'));
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    const ext = path.extname(file.originalname);
+    cb(null, file.fieldname + '-' + uniqueSuffix + ext);
+  }
+});
+const upload = multer({ storage });
 
 // GET perdidos
 router.get('/perdidos', async (req, res) => {
@@ -63,8 +79,21 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// POST - criar novo animal
-router.post('/', async (req, res) => {
+// GET para retornar nomes das imagens do animal
+router.get('/:id/imagens', async (req, res) => {
+  try {
+    const animal = await Animal.findById(req.params.id);
+    if (!animal) {
+      return res.status(404).json({ error: 'Animal não encontrado' });
+    }
+    res.json({ fotografias: animal.fotografias });
+  } catch (error) {
+    res.status(500).json({ error: 'Erro ao buscar imagens' });
+  }
+});
+
+// POST - criar novo animal com upload de imagens
+router.post('/', upload.array('fotografias', 5), async (req, res) => {
   try {
     const {
       contato,
@@ -73,18 +102,22 @@ router.post('/', async (req, res) => {
     } = req.body;
 
     // Cria o contato
-    const novoContato = new Contato(contato);
+    const novoContato = new Contato(JSON.parse(contato));
     const contatoSalvo = await novoContato.save();
 
     // Cria a publicação
-    const novaPublicacao = new Publicacao(publicacao);
+    const novaPublicacao = new Publicacao(JSON.parse(publicacao));
     const publicacaoSalva = await novaPublicacao.save();
 
-    // Cria o animal com as referências
+    // Pega os nomes dos arquivos enviados
+    const fotografias = req.files.map(file => file.filename);
+
+    // Cria o animal com as referências e fotos
     const novoAnimal = new Animal({
-      ...dadosAnimal,
+      ...JSON.parse(dadosAnimal),
       contato: contatoSalvo._id,
-      publicacao: publicacaoSalva._id
+      publicacao: publicacaoSalva._id,
+      fotografias
     });
 
     const animalSalvo = await novoAnimal.save();
@@ -114,7 +147,6 @@ router.put('/:id', async (req, res) => {
 
     // Atualiza a publicação
     if (publicacao && animal.publicacao.length > 0) {
-      // Supondo apenas uma publicação. Para várias, pode usar loop.
       await Publicacao.findByIdAndUpdate(animal.publicacao[0], publicacao, { new: true });
     }
 
@@ -131,17 +163,68 @@ router.put('/:id', async (req, res) => {
 // DELETE /animals/:id
 router.delete('/:id', async (req, res) => {
   try {
-    // 1) Apaga o animal
-    const animal = await Animal.findByIdAndDelete(req.params.id);
+    const animal = await Animal.findById(req.params.id);
     if (!animal) return res.status(404).json({ error: 'Animal não encontrado' });
 
-    // 2) Apaga a publicação relacionada
-    await Publicacao.findOneAndDelete({ animal: animal._id });
+    // Deleta todas as imagens associadas ao animal
+    for (const imagem of animal.fotografias) {
+      const caminhoImagem = path.join(__dirname, '../imagens', imagem);
+      fs.unlink(caminhoImagem, (err) => {
+        if (err) {
+          console.error('Erro ao deletar a imagem:', err);
+          return res.status(500).json({ error: 'Erro ao deletar imagem do servidor' });
+        }
+      });
+    }
 
-    res.json({ message: 'Animal e publicação deletados com sucesso' });
+    // Deleta a publicação associada
+    await Publicacao.findOneAndDelete({ animal: animal._id });
+    
+    // Deleta o animal
+    await Animal.findByIdAndDelete(req.params.id);
+
+    res.json({ message: 'Animal e suas imagens deletados com sucesso' });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Erro ao deletar animal' });
+  }
+});
+
+// DELETE para deletar imagens de um animal
+router.delete('/:id/imagens/:nomeImagem', async (req, res) => {
+  try {
+    const { id, nomeImagem } = req.params;
+
+    // Encontra o animal
+    const animal = await Animal.findById(id);
+    if (!animal) {
+      return res.status(404).json({ error: 'Animal não encontrado' });
+    }
+
+    // Verifica se a imagem está associada ao animal
+    const imagemIndex = animal.fotografias.indexOf(nomeImagem);
+    if (imagemIndex === -1) {
+      return res.status(404).json({ error: 'Imagem não encontrada no animal' });
+    }
+
+    // Remove a imagem do array de fotografias do animal
+    animal.fotografias.splice(imagemIndex, 1);
+
+    // Salva as alterações no banco de dados
+    await animal.save();
+
+    // Deleta o arquivo físico da pasta 'imagens'
+    const caminhoImagem = path.join(__dirname, '../imagens', nomeImagem);
+    fs.unlink(caminhoImagem, (err) => {
+      if (err) {
+        return res.status(500).json({ error: 'Erro ao deletar imagem do servidor' });
+      }
+
+      res.json({ message: 'Imagem deletada com sucesso' });
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Erro ao processar a exclusão da imagem' });
   }
 });
 
