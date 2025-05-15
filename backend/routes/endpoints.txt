@@ -1,0 +1,41 @@
+Para animais:
+
+    /animais/perdidos (GET)
+
+    /animais/encontrados (GET)
+
+    /animais/:id (GET)
+
+    /animais/:id/imagens (GET)
+
+    /animais/:id/imagens/:nomeImagem (GET)
+
+    /animais (POST)
+
+    /animais/:id (PUT)
+
+    /animais/:id (DELETE)
+
+    /animais/:id/imagens/:nomeImagem (DELETE)
+
+Para contatos:
+
+    /contatos (GET)
+
+    /contatos/:id (GET)
+
+    /contatos/:id/animais-perdidos (GET)
+
+    /contatos/:id/animais-encontrados (GET)
+
+    /contatos (POST)
+
+    /contatos/:id (PUT)
+
+    /contatos/:id (DELETE)
+
+Para publicações:
+
+    /publicacoes (GET)
+
+    /publicacoes (POST)
