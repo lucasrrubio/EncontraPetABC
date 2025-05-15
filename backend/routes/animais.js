@@ -228,13 +228,13 @@ router.delete('/:id/imagens/:nomeImagem', async (req, res) => {
     }
 
     // Verifica se a imagem está associada ao animal
-    const imagemIndex = animal.fotografias.indexOf(nomeImagem);
+    const imagemIndex = animal.fotografias.indexOf(nomeImagem); // Aqui verificamos o índice corretamente
     if (imagemIndex === -1) {
       return res.status(404).json({ error: 'Imagem não encontrada no animal' });
     }
 
     // Remove a imagem do array de fotografias do animal
-    animal.fotografias.splice(imagemIndex, 1);
+    animal.fotografias.splice(imagemIndex, 1); // Remove a imagem do array
 
     // Salva as alterações no banco de dados
     await animal.save();
