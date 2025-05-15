@@ -55,7 +55,7 @@ Para rodar o servidor, você pode usar os seguintes comandos:
   npm start
   ```
 
-O servidor será iniciado na porta `3000` por padrão. Se quiser mudar a porta, basta configurar a variável de ambiente `PORT`.
+O servidor será iniciado na porta `5000` por padrão. Se quiser mudar a porta, basta configurar a variável de ambiente `PORT`.
 
 ## Endpoints da API
 
@@ -81,17 +81,17 @@ Você pode testar os endpoints utilizando ferramentas como **Postman** ou **cURL
 
 ### Exemplo de requisição para obter animais perdidos:
 ```bash
-curl http://localhost:3000/animais/perdidos
+curl http://localhost:5000/animais/perdidos
 ```
 
 ### Exemplo de requisição para criar um novo contato:
 ```bash
-curl -X POST http://localhost:3000/contatos -H "Content-Type: application/json" -d '{"nome": "João", "telefone": "123456789"}'
+curl -X POST http://localhost:5000/contatos -H "Content-Type: application/json" -d '{"nome": "João", "telefone": "123456789"}'
 ```
 
 ### Exemplo de requisição para excluir um contato:
 ```bash
-curl -X DELETE http://localhost:3000/contatos/ID_DO_CONTATO
+curl -X DELETE http://localhost:5000/contatos/ID_DO_CONTATO
 ```
 
 ## Estrutura do Projeto

@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react"
 import LinkWrapper from "../../components/link/link-wrapper"
 
 type props = React.ComponentProps<"section"> & {
-  text: string;
+  text: string, status: string,
 }
 
 const Recents = ({text, children, ...props}: props) => {
