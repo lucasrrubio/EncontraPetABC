@@ -10,16 +10,16 @@ const AnimalCard = ({name, sex, species, local, date}: Animal) => {
         <h1 className='text-gray-900 font-bold leading-6'>{name}</h1>
         <div className='flex flex-nowrap flex-row items-center *:text-gray-500 *:text-xs *:font-medium'>
           <p>{species}</p>
-          <Dot />
+          <Dot className='stroke-gray-500'/>
           <p>{sex}</p>
         </div>
         <div className='flex flex-wrap flex-row justify-between *:flex *:flex-nowrap *:flex-row *:gap-1 *:items-center *:text-gray-900'>
           <div>
-            <MapPin size={16} color='#667479'/>
+            <MapPin size={16} className='stroke-gray-500'/>
             <p>{local}</p>
           </div>
           <div>
-            <Clock size={16} color='#667479'/>
+            <Clock size={16} className='stroke-gray-500'/>
             <p>{date}</p>
           </div>
         </div>
