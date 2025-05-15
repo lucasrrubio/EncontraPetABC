@@ -1,8 +1,48 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.querySelector("form");
+  // --- Código para listar pets perdidos ---
+  const container = document.getElementById("cards-perdidos");
+  if (container) {
+    const estadoVazio = document.getElementById("estado-vazio");
+    const dados = JSON.parse(localStorage.getItem("registros")) || [];
+    const perdidos = dados.filter(pet => pet.tipo === "perdido");
 
-  // Só executa a lógica de formulário se a página contiver um formulário
-  if (!form) return;
+    if (perdidos.length === 0) {
+      estadoVazio.style.display = "block";
+    } else {
+      estadoVazio.style.display = "none";
+      perdidos.forEach(pet => {
+        const card = document.createElement("div");
+        card.className = "card-pet";
+        card.innerHTML = `
+          <div class="imagem-card">
+            <img class="imagem-pet" src="${pet.imagem || 'img/imagem-default.png'}" alt="Imagem do pet" />
+          </div>
+          <div class="info-card">
+            <div class="nome-pet">${pet.nome}</div>
+            <div class="detalhes-pet">
+              <span class="tag">${pet.especie}</span>
+              <span class="tag">${pet.sexo}</span>
+            </div>
+            <div class="localizacao-hora">
+              <div class="local">
+                <img class="icone" src="img/mapa.svg" alt="" />
+                <span class="texto-local">${pet.local}</span>
+              </div>
+              <div class="tempo">
+                <img class="icone" src="img/relogio.svg" alt="" />
+                <span class="texto-tempo">${pet.horario}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+  }
+
+  // --- Código para formulário de cadastro ---
+  const form = document.querySelector("form");
+  if (!form) return; // Se não tem formulário, para aqui
 
   const especieSelect = document.getElementById("especie");
   const sexoSelect = document.getElementById("sexo");
@@ -38,6 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Preenche selects base
   preencherSelect(especieSelect, "Espécie", opcoes.especie);
   preencherSelect(sexoSelect, "Sexo", opcoes.sexo);
   preencherSelect(porteSelect, "Porte", opcoes.porte);
@@ -46,12 +87,14 @@ document.addEventListener("DOMContentLoaded", () => {
   preencherSelect(idadeSelect, "Idade", opcoes.idades);
   preencherSelect(racaSelect, "Raça", []);
 
+  // Atualiza raça quando muda espécie
   especieSelect.addEventListener("change", () => {
     const especieSelecionada = especieSelect.value.toLowerCase();
     const racas = opcoes.racas[especieSelecionada] || ["SRD", "Outro"];
     preencherSelect(racaSelect, "Raça", racas);
   });
 
+  // Preview da imagem no input arquivo
   inputArquivo?.addEventListener("change", (e) => {
     const arquivo = e.target.files[0];
     if (arquivo && arquivo.type.startsWith("image/")) {
@@ -65,6 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Função para redimensionar imagem antes de salvar
   async function redimensionarImagem(file, larguraMax = 600) {
     return new Promise((resolve) => {
       const leitor = new FileReader();
@@ -77,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
           canvas.height = img.height * proporcao;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.8));
+          resolve(canvas.toDataURL("image/jpeg", 0.8)); // qualidade 80%
         };
         img.src = e.target.result;
       };
@@ -85,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Submit do formulário
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
