@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  if (window.location.pathname.endsWith("perdidos.html")) return;
   // --- Código para listar pets perdidos ---
   const container = document.getElementById("cards-perdidos");
   if (container) {

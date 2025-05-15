@@ -14,6 +14,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     estadoVazio.style.display = "none";
 
+    container.innerHTML = "";
+    
     dados.forEach(pet => {
       const card = document.createElement("div");
       card.className = "card-pet";
