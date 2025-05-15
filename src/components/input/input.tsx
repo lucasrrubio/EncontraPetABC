@@ -2,7 +2,7 @@ import React from 'react'
 
 type props = React.ComponentProps<"input"> & {
     label: string,
-}
+};
 
 const Input = ({label, name, type = 'text', ...props}: props) => {
   return (
