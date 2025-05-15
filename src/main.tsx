@@ -14,6 +14,33 @@ const router = createBrowserRouter([
         path: "/",
         element: <Home />
       },
+      {
+        path: "/encontrados",
+        element: ""
+      },
+      {
+        path: "/encontrados/cadastrar",
+        element: ""
+      },
+      {
+        path: "/encontrados/:id",
+        element: ""
+      },{
+        path: "/perdidos",
+        element: ""
+      },
+      {
+        path: "/perdidos/cadastrar",
+        element: ""
+      },
+      {
+        path: "/perdidos/:id",
+        element: ""
+      },
+      {
+        path: "/registros",
+        element: ""
+      },
     ]
   }
 ])
