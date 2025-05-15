@@ -10,14 +10,14 @@ const Header = () => {
       <nav>
         <ul className='flex flex-nowrap flex-row'>
           <li>
-            <LinkWrapper to="" variant={Variants.GHOST}>
+            <LinkWrapper to="/perdidos" variant={Variants.GHOST}>
               <span>
                 Perdidos
               </span>
             </LinkWrapper>
           </li>
           <li>
-            <LinkWrapper to="" variant={Variants.GHOST}>
+            <LinkWrapper to="/encontrados" variant={Variants.GHOST}>
               <span>
                 Encontrados
               </span>
@@ -25,7 +25,7 @@ const Header = () => {
           </li>
         </ul>
       </nav>
-      <LinkWrapper to="" variant={Variants.SECONDARY}>
+      <LinkWrapper to="/registros" variant={Variants.SECONDARY}>
         Registros
       </LinkWrapper>
     </header>

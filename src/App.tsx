@@ -5,14 +5,14 @@ import Footer from './components/footer/footer'
 
 function App() {
   return (
-    <div>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <Header />
-      <div className='border-2 border-purple-800 border-dashed'>  
+      <main style={{ flexGrow: 1 }}>
         <Outlet />
-      </div>
-      <Footer/>
+      </main>
+      <Footer />
     </div>
-  )
+  );
 }
 
 export default App

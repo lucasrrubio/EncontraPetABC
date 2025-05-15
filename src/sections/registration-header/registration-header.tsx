@@ -6,7 +6,7 @@ type props = React.ComponentProps<typeof LinkWrapper>
 
 const RegistrationHeader = ({to}:props) => {
   return (
-    <div className='grid grid-cols-3 gap-auto items-center w-full border-b shadow-sm'>
+    <div className='grid grid-cols-3 gap-auto items-center w-full border-b'>
         <LinkWrapper variant={Variants.GHOST} to={to}>
           <ChevronLeft size={24}/>
           Voltar

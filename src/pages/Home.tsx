@@ -5,18 +5,14 @@ import RegistrationHeader from '../sections/registration-header/registration-hea
 
 const Home = () => {
   return (
-    <main>
+    <>
       <Hero />
-      <Recents text="Encontrados Recentemente">
-          
-      </Recents>
-      <Recents text="Perdidos Recentemente">
-          
-      </Recents>
-      <RegistrationHeader to='' />
-      <RegistrationForm title='Cadastrar Pet Encontrado' subsection='Onde e quando foi encontrado'/>
-    </main>
-  )
+      <main className="conteudo">
+        <Recents text="Encontrados Recentemente" tipo="encontrado" />
+        <Recents text="Perdidos Recentemente" tipo="perdido" />
+      </main>
+    </>
+  );
 }
 
 export default Home
