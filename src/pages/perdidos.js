@@ -1,12 +1,13 @@
+import { getAnimaisPerdidos } from "../../api-client/api.js";
+
 document.addEventListener("DOMContentLoaded", async () => {
   const container = document.getElementById("cards-perdidos");
   const estadoVazio = document.getElementById("estado-vazio");
 
   try {
-    const resposta = await fetch("http://localhost:5000/perdidos"); // ajuste a URL se necessário
-    const dados = await resposta.json();
+    const dados = await getAnimaisPerdidos(); // usa page=0 por padrão
 
-    if (!dados.length) {
+    if (!dados || dados.length === 0) {
       estadoVazio.style.display = "block";
       return;
     }
@@ -29,11 +30,11 @@ document.addEventListener("DOMContentLoaded", async () => {
           <div class="localizacao-hora">
             <div class="local">
               <img class="icone" src="img/mapa.svg" alt="" />
-              <span class="texto-local">${pet.local || 'Não informado'}</span>
+              <span class="texto-local">${pet.local || 'Local não informado'}</span>
             </div>
             <div class="tempo">
               <img class="icone" src="img/relogio.svg" alt="" />
-              <span class="texto-tempo">${new Date(pet.publicacao?.createdAt || pet.createdAt).toLocaleString("pt-BR")}</span>
+              <span class="texto-tempo">${formatarData(pet.publicacao?.createdAt || pet.createdAt)}</span>
             </div>
           </div>
         </div>
@@ -47,3 +48,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     estadoVazio.innerHTML = `<p class="mensagem-vazio">Erro ao carregar os pets. Tente novamente mais tarde.</p>`;
   }
 });
+
+function formatarData(dataIso) {
+  if (!dataIso) return "Data não disponível";
+  const data = new Date(dataIso);
+  return data.toLocaleString("pt-BR");
+}
