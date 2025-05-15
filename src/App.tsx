@@ -1,21 +1,17 @@
 import './App.css'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
 import Header from './components/header/header'
-import Home from './pages/home'
 import Footer from './components/footer/footer'
 
 function App() {
   return (
-    <BrowserRouter>
+    <div>
       <Header />
       <div className='border-2 border-purple-800 border-dashed'>  
-        <Home />
-        <Routes>
-          <Route path='*' />
-        </Routes>
+        <Outlet />
       </div>
       <Footer/>
-    </BrowserRouter>
+    </div>
   )
 }
 
