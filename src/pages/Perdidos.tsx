@@ -59,21 +59,16 @@ const Perdidos = () => {
           </div>
 
           <div className="lista-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-            {data.length === 0 ? (
-              <div className="estado-vazio">
-                <p className="mensagem-vazio">Nenhum pet perdido foi encontrado até o momento.</p>
-              </div>
-              ) : (
-              data.map(({nome, genero, especie, localDesaparecimento, dataDesaparecimento, image, publicacao}: jsonData) => (
-            <AnimalCard
-              key = {publicacao.id}
-              name={nome}
-              sex={genero}
-              species={especie}
-              local={localDesaparecimento}
-              date={new Date(dataDesaparecimento).toLocaleString("pt-BR")}
-              image={image}
-            />)))
+            {data && data.map(({nome, genero, especie, localDesaparecimento, dataDesaparecimento, image, publicacao}: jsonData) => (
+              <AnimalCard
+                key = {publicacao.id}
+                name={nome}
+                sex={genero}
+                species={especie}
+                local={localDesaparecimento}
+                date={new Date(dataDesaparecimento).toLocaleString("pt-BR")}
+                image={image}
+              />))
             }
           </div>
         </section>
