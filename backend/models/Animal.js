@@ -9,7 +9,7 @@ const animalSchema = new mongoose.Schema({
   nome: { type: String},
   cor: { type: String },
   corDosOlhos: { type: String },
-  porte: { type: String, enum: ['pequeno', 'médio', 'grande'], required: true },
+  porte: { type: String},
   descricao: { type: String },
   idade: { type: String },
   dataDesaparecimento: { type: Date },
@@ -19,7 +19,6 @@ const animalSchema = new mongoose.Schema({
   
   contato: { type: mongoose.Schema.Types.ObjectId, ref: 'Contato', required: true },
   publicacao: { type: mongoose.Schema.Types.ObjectId, ref: 'Publicacao', required: true }
-  //alterei a obrigatoriedade de publicacao
 });
 
 module.exports = mongoose.model('Animal', animalSchema);
