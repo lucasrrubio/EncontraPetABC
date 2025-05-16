@@ -2,8 +2,8 @@ import { Sex, Species } from "../../utils/enums";
 
 type Animal = {
   name: string;
-  sex: Sex;
-  species: Species;
+  sex: string;
+  species: string;
   local: string;
   date: string;
   image?: string;

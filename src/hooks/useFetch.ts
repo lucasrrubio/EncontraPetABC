@@ -1,7 +1,7 @@
 import React from 'react'
 
 const useFetch = () => {
-  const [data, setData] = React.useState(null);
+  const [data, setData] = React.useState<any>(null);
   const [error, setError] = React.useState('');
   const [loading, setLoading] = React.useState(false);
 
@@ -25,7 +25,7 @@ const useFetch = () => {
   }, [])
   
   return {
-    data, loading, error, request,
+    data, setData, loading, error, request,
   };
 }
 
