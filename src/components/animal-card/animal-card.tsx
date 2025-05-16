@@ -2,9 +2,11 @@ import { Clock, Dot, MapPin } from 'lucide-react';
 import Animal from './animal-type';
 import Louro from './Louro.png';
 
-const AnimalCard = ({ name, sex, species, local, date, image }: Animal) => {
+type props = React.ComponentProps<'div'>&Animal
+
+const AnimalCard = ({ name, sex, species, local, date, image, ...props }: props) => {
   return (
-    <div className='flex flex-nowrap flex-col gap-4 p-4 w-1/5 max-w-3xs rounded-lg bg-slate-200 shadow-lg'>
+    <div className='flex flex-nowrap flex-col gap-4 p-4 w-1/5 max-w-3xs rounded-lg bg-slate-200 shadow-lg' {...props}>
       <img src={image || Louro} alt={`foto de ${name}`} className='rounded-lg' />
       <div className='flex flex-nowrap flex-col gap-1 size-full'>
         <h1 className='text-gray-900 font-bold leading-6'>{name}</h1>

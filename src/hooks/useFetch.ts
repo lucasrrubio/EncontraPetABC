@@ -25,7 +25,7 @@ const useFetch = () => {
   }, [])
   
   return {
-    data, setData, loading, error, request,
+    data, loading, error, request,
   };
 }
 

@@ -4,6 +4,10 @@ import Recents from '../sections/recents/recents'
 import useFetch from '../hooks/useFetch'
 import AnimalCard from '../components/animal-card/animal-card'
 
+type publicacao = {
+  id: number,
+}
+
 type jsonData = {
   nome: string,
   genero: string,
@@ -11,10 +15,11 @@ type jsonData = {
   localDesaparecimento: string,
   dataDesaparecimento: string,
   image: string,
+  publicacao: publicacao,
 }
 
 const Home = () => {
-  const {data, setData, error, loading, request } = useFetch();
+  const {data, error, loading, request } = useFetch();
 
   const url: string = 'http://localhost:5000/animais/encontrados';
   const options: object = {
@@ -39,13 +44,14 @@ const Home = () => {
       <Hero />
       <main className="conteudo">
         <Recents text="Encontrados Recentemente" status="encontrado">
-          {data && data.map(({nome, genero, especie, localDesaparecimento, dataDesaparecimento, image}: jsonData) => (
+          {data && data.map(({nome, genero, especie, localDesaparecimento, dataDesaparecimento, image, publicacao}: jsonData) => (
             <AnimalCard
+              key = {publicacao.id}
               name={nome}
               sex={genero}
               species={especie}
               local={localDesaparecimento}
-              date={dataDesaparecimento}
+              date={new Date(dataDesaparecimento).toLocaleDateString()}
               image={image}
             />
           ))} 
