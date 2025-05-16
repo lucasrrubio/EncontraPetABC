@@ -183,30 +183,18 @@ router.put('/:id', async (req, res) => {
 // DELETE /animals/:id
 router.delete('/:id', async (req, res) => {
   try {
-    const animal = await Animal.findById(req.params.id);
-    if (!animal) return res.status(404).json({ error: 'Animal não encontrado' });
-
-    // Deleta todas as imagens associadas ao animal
-    for (const imagem of animal.fotografias) {
-      const caminhoImagem = path.join(__dirname, '../imagens', imagem);
-      fs.unlink(caminhoImagem, (err) => {
-        if (err) {
-          console.error('Erro ao deletar a imagem:', err);
-          return res.status(500).json({ error: 'Erro ao deletar imagem do servidor' });
-        }
-      });
+    const animal = await Animal.findByIdAndDelete(req.params.id);
+    
+    if (!animal) {
+      return res.status(404).json({ error: 'Animal não encontrado' });
     }
 
-    // Deleta a publicação associada
-    await Publicacao.findOneAndDelete({ animal: animal._id });
-    
-    // Deleta o animal
-    await Animal.findByIdAndDelete(req.params.id);
+    // Se você também precisa deletar a publicação associada
+    await Publicacao.findByIdAndDelete(animal.publicacao);
 
-    res.json({ message: 'Animal e suas imagens deletados com sucesso' });
+    res.json({ message: 'Animal deletado com sucesso' });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Erro ao deletar animal' });
+    res.status(500).json({ error: err.message });
   }
 });
 
