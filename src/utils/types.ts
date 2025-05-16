@@ -20,3 +20,27 @@ export type jsonData = {
   image: string,
   publicacao: publicacao,
 }
+
+export type jsonFormData = {
+  especie: string,
+  raca: string,
+  genero: string,
+  nome: string,
+  cor: string,
+  corDosOlhos: string,
+  porte: string,
+  descricao: string,
+  idade: string,
+  dataDesaparecimento: string,
+  localDesaparecimento: string,
+  pontoDeReferencia: string,
+  fotografias: string[],
+  contato: {
+    nome: string,
+    telefone: string,
+    CPF: string,
+  },
+  publicacao: {
+    status: string,
+  }
+}
