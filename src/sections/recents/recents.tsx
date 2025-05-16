@@ -3,20 +3,7 @@ import LinkWrapper from "../../components/link/link-wrapper"
 import useFetch from "../../hooks/useFetch";
 import React from "react";
 import AnimalCard from "../../components/animal-card/animal-card";
-
-type publicacao = {
-  id: number,
-}
-
-type jsonData = {
-  nome: string,
-  genero: string,
-  especie: string,
-  localDesaparecimento: string,
-  dataDesaparecimento: string,
-  image: string,
-  publicacao: publicacao,
-}
+import { jsonData } from "../../utils/types";
 
 type props = React.ComponentProps<"section"> & {
   text: string, url: string,
@@ -61,7 +48,7 @@ const Recents = ({text, url, ...props}: props) => {
               sex={genero}
               species={especie}
               local={localDesaparecimento}
-              date={new Date(dataDesaparecimento).toLocaleDateString()}
+              date={new Date(dataDesaparecimento).toLocaleString("pt-BR")}
               image={image}
             />
           ))}

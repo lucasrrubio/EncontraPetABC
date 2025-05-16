@@ -1,19 +1,32 @@
-import { useEffect, useState } from "react";
-import { getAnimaisPerdidos } from '../api-client/api';
+import React from 'react';
 import Input from '../components/input/input';
 import Button from '../components/button/button';
 import LinkWrapper from '../components/link/link-wrapper';
-import { Variants } from '../utils/enums';
 import AnimalCard from '../components/animal-card/animal-card';
+import useFetch from '../hooks/useFetch';
+import { Variants } from '../utils/enums';
+import { jsonData } from '../utils/types';
 
 const Perdidos = () => {
-  const [dados, setDados] = useState<any[]>([]);
+  const {data, request } = useFetch();
+  const url = 'http://localhost:5000/animais/perdidos';
 
-  useEffect(() => {
-    getAnimaisPerdidos()
-      .then((res: any[]) => setDados(res))
-      .catch((err: unknown) => console.error("Erro ao carregar pets perdidos:", err));
-  }, []);
+  const options: object = {
+    method: 'GET',
+    headers: {
+    'Content-Type': 'application/json',
+    },
+    cache: 'no-store',
+  };
+
+  React.useEffect(() => {
+      async function fetchData() {
+        const {response, json} = await request(url, options);
+        console.log(response);
+        console.log(json);
+      };
+      fetchData();
+    }, [request])
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
@@ -28,7 +41,7 @@ const Perdidos = () => {
             </p>
           </div>
 
-        <div className="linha-acoes" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
+          <div className="linha-acoes" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
             <div style={{ flex: 1, minWidth: '250px' }}>
               <Input label="Buscar" placeholder="Buscar por nome ou local..." />
             </div>
@@ -46,23 +59,22 @@ const Perdidos = () => {
           </div>
 
           <div className="lista-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-            {dados.length === 0 ? (
+            {data.length === 0 ? (
               <div className="estado-vazio">
                 <p className="mensagem-vazio">Nenhum pet perdido foi encontrado até o momento.</p>
               </div>
-            ) : (
-              dados.map((pet, i) => (
-                <AnimalCard
-                  key={i}
-                  name={pet.nome}
-                  sex={pet.sexo}
-                  species={pet.especie}
-                  local={pet.local || pet.endereco || "Local não informado"}
-                  date={new Date(pet.createdAt || pet.publicacao?.createdAt || '').toLocaleString("pt-BR")}
-                  image={pet.image}
-                />
-              ))
-            )}
+              ) : (
+              data.map(({nome, genero, especie, localDesaparecimento, dataDesaparecimento, image, publicacao}: jsonData) => (
+            <AnimalCard
+              key = {publicacao.id}
+              name={nome}
+              sex={genero}
+              species={especie}
+              local={localDesaparecimento}
+              date={new Date(dataDesaparecimento).toLocaleString("pt-BR")}
+              image={image}
+            />)))
+            }
           </div>
         </section>
       </main>
