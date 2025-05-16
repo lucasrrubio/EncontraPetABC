@@ -1,25 +1,39 @@
+import React from 'react'
 import Hero from '../sections/hero/hero'
 import Recents from '../sections/recents/recents'
-import RegistrationForm from '../sections/registration-form/registration-form'
-import RegistrationHeader from '../sections/registration-header/registration-header'
+import useFetch from '../hooks/useFetch'
 
 const Home = () => {
+  const {data, error, loading, request } = useFetch();
 
-  fetch('http://localhost:5000/animais/encontrados', {
-  method: 'GET',
-  headers: {
+  const url: string = 'http://localhost:5000/animais/encontrados';
+  const options: object = {
+    method: 'GET',
+    headers: {
     'Content-Type': 'application/json',
+    },
+    cache: 'no-store',
   }
-})
-.then(response => response.json())
-.then(data => console.log(data));
+
+  React.useEffect(() => {
+    async function fetchData() {
+      const {response, json} = await request(url, options);
+      console.log(response);
+      console.log(json);
+    };
+    fetchData();
+  }, [request])
 
   return (
     <>
       <Hero />
       <main className="conteudo">
-        <Recents text="Encontrados Recentemente" status="encontrado" />
-        <Recents text="Perdidos Recentemente" status="perdido" />
+        <Recents text="Encontrados Recentemente" status="encontrado">
+          
+        </Recents>
+        <Recents text="Perdidos Recentemente" status="perdido">
+
+        </Recents>
       </main>
     </>
   );
