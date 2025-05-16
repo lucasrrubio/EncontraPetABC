@@ -58,7 +58,7 @@ const RegistrationForm = ({title, subsection, type}: props) => {
         CPF: cpf.value,
       },
       publicacao: {
-        status: type,
+        status: "perdido",
       }
     }
 
