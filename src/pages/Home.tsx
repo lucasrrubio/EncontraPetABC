@@ -6,8 +6,16 @@ const Home = () => {
     <>
       <Hero />
       <main className="conteudo">
-        <Recents text="Encontrados Recentemente" url="http://localhost:5000/animais/encontrados" />
-        <Recents text="Perdidos Recentemente" url="http://localhost:5000/animais/perdidos" />
+        <Recents
+          text="Encontrados Recentemente"
+          url="http://localhost:5000/animais/encontrados"
+          link="/encontrados"
+        />
+        <Recents
+          text="Perdidos Recentemente"
+          url="http://localhost:5000/animais/perdidos"
+          link="/perdidos"
+        />
       </main>
     </>
   );

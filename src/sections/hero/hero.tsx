@@ -16,13 +16,13 @@ const Hero = () => {
           </p>
         </div>
         <div className='flex flex-nowrap flex-row gap-4'>
-          <LinkWrapper to="">
+          <LinkWrapper to="/perdidos/cadastrar">
             <span>
               Perdi um pet
             </span>
             <Search size={24}/>
           </LinkWrapper>
-          <LinkWrapper to="" variant={Variants.SECONDARY}>
+          <LinkWrapper to="/encontrados/cadastrar" variant={Variants.SECONDARY}>
             <span>
               Encontrei um pet
             </span>
@@ -34,5 +34,6 @@ const Hero = () => {
     </section>
   )
 }
+
 
 export default Hero
