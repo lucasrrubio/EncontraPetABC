@@ -1,20 +1,39 @@
 import { useState } from "react";
 import Input from '../components/input/input';
-import Button from '../components/button/button';
-import { Variants } from '../utils/enums';
 import AnimalCard from '../components/animal-card/animal-card';
+import { getContatos, getAnimaisPerdidosDoContato, getAnimaisEncontradosDoContato } from '../api-client/api';
 
 const Registros = () => {
   const [cpf, setCpf] = useState("");
   const [registros, setRegistros] = useState<any[]>([]);
   const [buscou, setBuscou] = useState(false);
 
-  const buscarRegistros = (e: React.FormEvent) => {
+  const buscarRegistros = async (e: React.FormEvent) => {
     e.preventDefault();
-    const todos = JSON.parse(localStorage.getItem("registros") || "[]");
-    const encontrados = todos.filter((p: any) => p.cpf === cpf);
-    setRegistros(encontrados);
-    setBuscou(true);
+    setBuscou(false);
+    setRegistros([]);
+
+    try {
+      const contatos = await getContatos();
+      const contato = contatos.find((c: any) => c.CPF === cpf);
+
+      if (!contato) {
+        setRegistros([]);
+        setBuscou(true);
+        return;
+      }
+
+      const [perdidos, encontrados] = await Promise.all([
+        getAnimaisPerdidosDoContato(contato.id),
+        getAnimaisEncontradosDoContato(contato.id),
+      ]);
+
+      setRegistros([...perdidos, ...encontrados]);
+    } catch (error) {
+      console.error("Erro ao buscar registros:", error);
+    } finally {
+      setBuscou(true);
+    }
   };
 
   return (
@@ -47,11 +66,11 @@ const Registros = () => {
                   <AnimalCard
                     key={i}
                     name={pet.nome}
-                    sex={pet.sexo}
+                    sex={pet.sexo || pet.genero}
                     species={pet.especie}
-                    local={pet.local || pet.endereco || "Local não informado"}
-                    date={pet.horario || new Date(pet.createdAt || '').toLocaleString("pt-BR")}
-                    image={pet.imagem}
+                    local={pet.localDesaparecimento || pet.pontoDeReferencia || "Local não informado"}
+                    date={pet.dataDesaparecimento || new Date(pet.createdAt || '').toLocaleString("pt-BR")}
+                    image={pet.fotografias?.[0]}
                   />
                 ))
               )}
