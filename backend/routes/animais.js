@@ -198,5 +198,60 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+// Rota GET para encontrar animais associados a um CPF
+router.get('/cpf/:CPF', async (req, res) => {
+  const { CPF } = req.params;
+
+  try {
+    // 1. Buscar o contato pelo CPF
+    const contato = await Contato.findOne({ CPF });
+    if (!contato) {
+      return res.status(404).json({ error: 'Contato não encontrado' });
+    }
+
+    // 2. Buscar TODOS os animais associados a esse contato
+    const animais = await Animal.find({ contato: contato._id })
+      .populate('contato')
+      .populate('publicacao');
+
+    if (!animais || animais.length === 0) {
+      return res.status(404).json({ error: 'Nenhum animal encontrado para este CPF' });
+    }
+
+    res.status(200).json(animais);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Erro ao buscar animais por CPF' });
+  }
+});
+
+// Rota DELETE para deletar o animal e a publicação associada ao CPF da publicação
+router.delete('/cpf/:CPF', async (req, res) => {
+  try {
+    const { CPF } = req.params;
+    
+    // 1. Busca o contato pelo CPF
+    const contato = await Contato.findOne({ CPF });
+    if (!contato) {
+      return res.status(404).json({ error: 'Contato não encontrado' });
+    }
+
+    // 2. Busca os animais do contato
+    const animais = await Animal.find({ contato: contato._id });
+
+    // 3. Remove publicações e animais
+    for (const animal of animais) {
+      await Publicacao.findByIdAndDelete(animal.publicacao);
+      await Animal.findByIdAndDelete(animal._id);
+    }
+
+    res.json({ message: 'Registros removidos com sucesso' });
+
+  } catch (error) {
+    res.status(500).json({ error: 'Erro ao deletar registros' });
+  }
+});
+
+
 
 module.exports = router;
