@@ -2,10 +2,10 @@ import React from 'react'
 import Input from '../../components/input/input'
 import Button from '../../components/button/button'
 import useForm from '../../hooks/useForm'
-import { Select, SelectContent, SelectTrigger, SelectValue } from '../../components/select/select'
 import { Variants } from '../../utils/enums'
 import { FORM_POST } from '../../utils/api'
 import { jsonFormData } from '../../utils/types'
+import { useNavigate } from 'react-router-dom'  // Importação do useNavigate
 
 type props = {
   title: string,
@@ -34,7 +34,9 @@ const RegistrationForm = ({title, subsection, type}: props) => {
   const responsavel = useForm();
   const cpf = useForm();
   const numero = useForm();
-  
+
+  const navigate = useNavigate(); // Hook para navegação
+
   async function handleSubmit (event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     
@@ -67,6 +69,10 @@ const RegistrationForm = ({title, subsection, type}: props) => {
     const response = await fetch(url, options);
     const json = await response.json();
     console.log(json)
+  }
+
+  function handleCancel() {
+    navigate('/'); // Redireciona para a home
   }
   
   return (
@@ -113,9 +119,23 @@ const RegistrationForm = ({title, subsection, type}: props) => {
           </div>
         </div>
         <div className='flex flex-nowrap flex-row justify-between'>
-          <Button>Cancelar</Button>
-          <Button variant={Variants.SECONDARY}>Salvar</Button>
-        </div>
+  <Button
+    onClick={handleCancel}
+    type="button"
+    variant={Variants.SECONDARY}
+    className="hover:bg-gray-300 hover:text-gray-900 transition-colors duration-200"
+  >
+    Cancelar
+  </Button>
+  <Button
+    type="submit"
+    variant={Variants.SECONDARY}
+    className="hover:bg-gray-300 hover:text-gray-900 transition-colors duration-200"
+  >
+    Salvar
+  </Button>
+</div>
+
       </form>
     </section>
   )

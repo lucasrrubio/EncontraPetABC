@@ -6,16 +6,18 @@ import AnimalCard from "../../components/animal-card/animal-card";
 import { jsonData } from "../../utils/types";
 
 type props = React.ComponentProps<"section"> & {
-  text: string, url: string,
+  text: string,
+  url: string,
+  link: string,  // link para onde o botão "Ver mais" deve levar
 }
 
-const Recents = ({text, url, ...props}: props) => {
+const Recents = ({text, url, link, ...props}: props) => {
   const {data, request } = useFetch();
 
   const options: object = {
     method: 'GET',
     headers: {
-    'Content-Type': 'application/json',
+      'Content-Type': 'application/json',
     },
     cache: 'no-store',
   }
@@ -27,7 +29,7 @@ const Recents = ({text, url, ...props}: props) => {
         console.log(json);
       };
       fetchData();
-    }, [request])
+    }, [request, url])  // adicionei url para atualizar se mudar a url
   
   return (
     <section className="flex flex-nowrap flex-col gap-6 px-30 py-10" {...props}>
@@ -35,7 +37,7 @@ const Recents = ({text, url, ...props}: props) => {
         <h2 className="text-2xl font-bold leading-9 text-sky-950">
           {text}
         </h2>
-        <LinkWrapper to="">
+        <LinkWrapper to={link}>
           Ver mais
           <ChevronRight size={24}/>
         </LinkWrapper>
