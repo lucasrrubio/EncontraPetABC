@@ -1,11 +1,11 @@
-import Input from '../../components/input/input'
-import Button from '../../components/button/button'
 import { Variants } from '../../utils/enums'
 import { FORM_POST } from '../../utils/api'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate } from 'react-router-dom'
+import Input from '../../components/input/input'
+import Button from '../../components/button/button'
 import Select from '../../components/select/select'
 import Option from '../../components/select/option'
 
@@ -76,7 +76,7 @@ const RegistrationForm = ({title, subsection, type}: props) => {
   }
 
   function handleCancel() {
-    navigate('/'); // Redireciona para a home
+    navigate('/');
   }
   
   return (
