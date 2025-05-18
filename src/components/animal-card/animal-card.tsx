@@ -8,7 +8,9 @@ type props = React.ComponentProps<'div'>&Animal
 const AnimalCard = ({ name, sex, species, local, date, image, ...props }: props) => {
   const [foto, setFoto] = React.useState(Louro);
 
-  setFoto(image);
+  React.useEffect(() => {
+    setFoto(image);
+  }, [foto, image])
 
   return (
     <div

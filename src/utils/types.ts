@@ -17,7 +17,7 @@ export type jsonData = {
   especie: string,
   localDesaparecimento: string,
   dataDesaparecimento: string,
-  image: string,
+  fotografias: string[],
   publicacao: publicacao,
 }
 
