@@ -12,3 +12,21 @@ export function FORM_POST(body: Object) {
     },
   };
 };
+
+export function REGISTER_GET(id: string) {
+  return {
+    url: API_URL + `/animais/cpf/${id}`,
+    options: {
+      method: 'GET',
+    },
+  };
+};
+
+export function REGISTER_DELETE(id: string) {
+  return {
+    url: API_URL + `/animais/cpf/${id}`,
+    options: {
+      method: 'DELETE',
+    },
+  };
+}

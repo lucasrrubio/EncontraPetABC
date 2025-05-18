@@ -82,7 +82,7 @@ const RegistrationForm = ({title, subsection, type}: props) => {
   return (
     <section className='flex flex-nowrap flex-col gap-6 px-30'>
       <h1 className='text-4xl font-extrabold leading-17 text-sky-950'>{title}</h1>
-      <form action="" onSubmit={handleSubmit(onSubmit)} className='flex flex-nowrap flex-col gap-6'>
+      <form onSubmit={handleSubmit(onSubmit)} className='flex flex-nowrap flex-col gap-6'>
         <div className='flex flex-nowrap flex-col gap-6 w-full'>
           <div className='flex flex-nowrap flex-col gap-6 w-full'>
             <h2 className='text-base font-bold leading-6 text-sky-950'>Informações básicas</h2>
