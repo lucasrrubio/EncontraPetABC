@@ -14,19 +14,19 @@ const schema = z.object({
   genero: z.string().nonempty(),
   nome: z.string().nonempty(),
   descricao: z.string().nonempty(),
-  fotos: z.string().array().nonempty(),
+  fotografias: z.string().array().nonempty(),
   raca: z.string().nonempty(),
   porte: z.string().nonempty(),
-  corPele: z.string().nonempty(),
-  corOlhos: z.string().nonempty(),
+  cor: z.string().nonempty(),
+  corDosOlhos: z.string().nonempty(),
   idade: z.coerce.number().int().positive(),
-  endereco: z.string().nonempty(),
-  data: z.string().date().nonempty(),
-  referencia: z.string().nonempty(),
+  localDesaparecimento: z.string().nonempty(),
+  dataDesaparecimento: z.string().date().nonempty(),
+  pontoDeReferencia: z.string().nonempty(),
   contato: z.object({
     responsavel: z.string().nonempty(),
-    cpf: z.string().nonempty(),
-    numero: z.string().nonempty(),
+    CPF: z.string().nonempty(),
+    telefone: z.string().nonempty(),
   }),
   publicacao: z.object({
     status: z.string().nonempty(),
@@ -50,7 +50,7 @@ const RegistrationForm = ({title, subsection, type}: props) => {
   } = useForm<formFields>({
     defaultValues: {
       nome: 'Desconhecido',
-      fotos: [''],
+      fotografias: [''],
       publicacao: {
         status: type,
       }
@@ -94,15 +94,15 @@ const RegistrationForm = ({title, subsection, type}: props) => {
             </Select>
             <Select label='Gênero' error={errors.genero?.message} {...register("genero")}>
               <Option disabled selected value=''>Selecione uma opção</Option>
-              <Option key='MACHO' value='Macho'>Macho</Option>
-              <Option key='FEMEA' value='Fêmea'>Fêmea</Option>
+              <Option key='MACHO' value='macho'>macho</Option>
+              <Option key='FEMEA' value='fêmea'>fêmea</Option>
             </Select>
             <Input label='Nome' error={errors.nome?.message} placeholder='Louro' {...register("nome")} />
             <Input label='Descrição' error={errors.descricao?.message} placeholder='Um papagaio falante' {...register("descricao")} />
           </div>
           <div className='flex flex-nowrap flex-col gap-6 w-full'>
             <h2 className='text-base font-bold leading-6 text-sky-950'>Foto do pet</h2>
-            <Input label='Foto' error={errors.fotos?.message} type='url' placeholder='https://www.google.com.br' {...register("fotos.0")} />
+            <Input label='Foto' error={errors.fotografias?.message} type='url' placeholder='https://www.google.com.br' {...register("fotografias.0")} />
           </div>
         </div>
         <div className='flex flex-nowrap flex-col gap-6'>
@@ -117,25 +117,25 @@ const RegistrationForm = ({title, subsection, type}: props) => {
               <Option key='GRANDE' value='Grande'>Grande</Option>
               <Option key='GIGANTE' value='Gigante'>Gigante</Option>
             </Select>
-            <Input label='Cor predominante' error={errors.corPele?.message} placeholder='Amarelo' {...register("corPele")} />
-            <Input label='Cor dos olhos' error={errors.corOlhos?.message} placeholder='Preto' {...register("corOlhos")} />
+            <Input label='Cor predominante' error={errors.cor?.message} placeholder='Amarelo' {...register("cor")} />
+            <Input label='Cor dos olhos' error={errors.corDosOlhos?.message} placeholder='Preto' {...register("corDosOlhos")} />
             <Input label='Idade' error={errors.idade?.message} type='number' placeholder='20' {...register("idade")} />
           </div>
         </div>
         <div className='flex flex-nowrap flex-col gap-6'>
           <h2 className='text-base font-bold leading-6 text-sky-950'>{subsection}</h2>
-          <Input label='Endereço' error={errors.endereco?.message} placeholder='Rua Fubangas' {...register("endereco")} />
+          <Input label='Endereço' error={errors.localDesaparecimento?.message} placeholder='Rua Fubangas' {...register("localDesaparecimento")} />
           <div className='grid grid-cols-[repeat(auto-fill,minmax(25rem,1fr))] gap-6'>
-            <Input label='Data' error={errors.data?.message} type='date' placeholder='xx/xx/xxxx' {...register("data")} />
-            <Input label='Ponto de referência' error={errors.referencia?.message} placeholder='Perto do Projac' {...register("referencia")} />
+            <Input label='Data' error={errors.dataDesaparecimento?.message} type='date' placeholder='xx/xx/xxxx' {...register("dataDesaparecimento")} />
+            <Input label='Ponto de referência' error={errors.pontoDeReferencia?.message} placeholder='Perto do Projac' {...register("pontoDeReferencia")} />
           </div>
         </div>
         <div className='flex flex-nowrap flex-col gap-6'>
           <h2 className='text-base font-bold leading-6 text-sky-950'>Informações de contato</h2>
           <div className='grid grid-cols-[repeat(auto-fill,minmax(25rem,1fr))] gap-6'>
             <Input label='Nome do responsável' error={errors.contato?.responsavel?.message} placeholder='Marquinhos' {...register("contato.responsavel")} />
-            <Input label='CPF' error={errors.contato?.cpf?.message} placeholder='xxx.xxx.xxx-xx' {...register("contato.cpf")} />
-            <Input label='Telefone com WhatsApp' error={errors.contato?.numero?.message} type='tel' placeholder='(xx) xxxxx-xxxx' {...register("contato.numero")} />
+            <Input label='CPF' error={errors.contato?.CPF?.message} placeholder='xxx.xxx.xxx-xx' {...register("contato.CPF")} />
+            <Input label='Telefone com WhatsApp' error={errors.contato?.telefone?.message} type='tel' placeholder='(xx) xxxxx-xxxx' {...register("contato.telefone")} />
           </div>
         </div>
         <div className='flex flex-nowrap flex-row justify-between items-center'>
