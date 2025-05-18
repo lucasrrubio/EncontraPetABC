@@ -22,6 +22,7 @@ export type jsonData = {
 }
 
 export type jsonFormData = {
+  id: string,
   especie: string,
   raca: string,
   genero: string,

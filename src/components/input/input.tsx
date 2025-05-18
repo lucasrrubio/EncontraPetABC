@@ -1,5 +1,5 @@
 type props = React.ComponentProps<"input"> & {
-    label: string,
+    label?: string,
     error?: string,
 };
 
