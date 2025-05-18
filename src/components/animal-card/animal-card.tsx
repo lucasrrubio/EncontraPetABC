@@ -1,16 +1,21 @@
 import { Clock, Dot, MapPin } from 'lucide-react';
 import Animal from './animal-type';
 import Louro from './Louro.png';
+import React from 'react';
 
 type props = React.ComponentProps<'div'>&Animal
 
 const AnimalCard = ({ name, sex, species, local, date, image, ...props }: props) => {
+  const [foto, setFoto] = React.useState(Louro);
+
+  setFoto(image);
+
   return (
     <div
       className='flex flex-col gap-4 p-4 max-w-3xs rounded-lg bg-slate-200 shadow-lg cursor-pointer hover:shadow-xl transition'
       {...props}
     >
-      <img src={image || Louro} alt={`foto de ${name}`} className='rounded-lg' />
+      <img src={foto} alt={`foto de ${name}`} className='rounded-lg' />
       <div className='flex flex-col gap-1'>
         <h1 className='text-gray-900 font-bold leading-6'>{name}</h1>
         <div className='flex flex-row items-center text-gray-500 text-xs font-medium'>

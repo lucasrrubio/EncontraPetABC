@@ -81,14 +81,14 @@ const Registros = () => {
         <div className="flex flex-nowrap flex-col gap-8">
             {
               buscou ? (
-                <p className="text-zinc-500">Nenhum registro encontrado para este CPF.</p>
-              ) : (
                 <div className='flex flex-nowrap flex-row justify-between items-center gap-4 p-4 w-full rounded-lg bg-slate-200 shadow-lg'>
                   <AnimalCard image={foto}  name={nome} sex={genero} species={especie} local={local} date={data} />
                   <Button disabled={deleting} onClick={onDelete} variant={Variants.DESTRUCTIVE}>
                       {deleting ? "Carregando..." : "Desativar"}
                   </Button>
                 </div>
+              ) : (
+                <p className="text-zinc-500">Nenhum registro encontrado para este CPF.</p>
               )
             }
           </div>
