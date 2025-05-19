@@ -11,6 +11,7 @@ const CadastroPerdido = () => {
         <RegistrationForm
           title="Cadastrar Pet Perdido"
           subsection="Último local e horário em que foi visto"
+          type="perdido"
         />
       </div>
     </div>

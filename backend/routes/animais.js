@@ -97,7 +97,7 @@ router.post('/', async (req, res) => {
   try {
     const { contato, publicacao, fotografias, ...dadosAnimal } = req.body;
 
-    // Validação básica das URLs (opcional)
+    // Validação básica das URLs
     const isValidUrl = (url) => {
       try {
         new URL(url);
@@ -112,7 +112,7 @@ router.post('/', async (req, res) => {
     }
 
     // Cria o contato
-    const novoContato = new Contato(contato); // Não precisa mais de JSON.parse
+    const novoContato = new Contato(contato);
     const contatoSalvo = await novoContato.save();
 
     // Cria a publicação
@@ -121,7 +121,7 @@ router.post('/', async (req, res) => {
 
     // Cria o animal com as URLs das imagens
     const novoAnimal = new Animal({
-      ...dadosAnimal, // Não precisa mais de JSON.parse
+      ...dadosAnimal,
       contato: contatoSalvo._id,
       publicacao: publicacaoSalva._id,
       fotografias // Array de URLs
@@ -133,7 +133,6 @@ router.post('/', async (req, res) => {
   } catch (err) {
     console.error('Erro detalhado:', err);
     
-    // Tratamento melhorado de erros
     if (err.name === 'ValidationError') {
       const errors = Object.values(err.errors).map(e => e.message);
       return res.status(400).json({ 
@@ -189,7 +188,6 @@ router.delete('/:id', async (req, res) => {
       return res.status(404).json({ error: 'Animal não encontrado' });
     }
 
-    // Se você também precisa deletar a publicação associada
     await Publicacao.findByIdAndDelete(animal.publicacao);
 
     res.json({ message: 'Animal deletado com sucesso' });
@@ -225,7 +223,7 @@ router.get('/cpf/:CPF', async (req, res) => {
   }
 });
 
-// Rota DELETE para deletar o animal e a publicação associada ao CPF da publicação
+// Rota DELETE para deletar o animal, a publicação e o contato associado ao CPF
 router.delete('/cpf/:CPF', async (req, res) => {
   try {
     const { CPF } = req.params;
@@ -236,18 +234,29 @@ router.delete('/cpf/:CPF', async (req, res) => {
       return res.status(404).json({ error: 'Contato não encontrado' });
     }
 
-    // 2. Busca os animais do contato
+    // 2. Busca os animais associados ao contato
     const animais = await Animal.find({ contato: contato._id });
 
     // 3. Remove publicações e animais
     for (const animal of animais) {
-      await Publicacao.findByIdAndDelete(animal.publicacao);
+      // Remove a publicação associada ao animal (se existir)
+      if (animal.publicacao) {
+        await Publicacao.findByIdAndDelete(animal.publicacao);
+      }
+      // Remove o animal
       await Animal.findByIdAndDelete(animal._id);
     }
 
-    res.json({ message: 'Registros removidos com sucesso' });
+    // 4. Remove o contato
+    await Contato.findByIdAndDelete(contato._id);
+
+    res.json({ 
+      message: 'Contato, animais e publicações associadas removidos com sucesso',
+      contatoRemovido: contato._id 
+    });
 
   } catch (error) {
+    console.error('Erro ao deletar registros:', error);
     res.status(500).json({ error: 'Erro ao deletar registros' });
   }
 });

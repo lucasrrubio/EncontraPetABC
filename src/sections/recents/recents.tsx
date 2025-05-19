@@ -43,15 +43,15 @@ const Recents = ({text, url, link, ...props}: props) => {
         </LinkWrapper>
       </div>
       <div className="flex flex-wrap flex-row gap-6">
-        {data && data.map(({nome, genero, especie, localDesaparecimento, dataDesaparecimento, image, publicacao}: jsonData) => (
+        {data && data.map(({nome, genero, especie, localDesaparecimento, dataDesaparecimento, fotografias, publicacao}: jsonData) => (
             <AnimalCard
               key = {publicacao.id}
               name={nome}
               sex={genero}
               species={especie}
               local={localDesaparecimento}
-              date={new Date(dataDesaparecimento).toLocaleString("pt-BR")}
-              image={image}
+              date={new Date(dataDesaparecimento).toLocaleString("pt-BR",{ year: 'numeric', month: 'long', day: 'numeric' })}
+              image={fotografias[0]}
             />
           ))}
       </div>

@@ -2,9 +2,9 @@ import React from 'react'
 
 type props = React.ComponentProps<"option">;
 
-const Option = ({value, children, ...props}:props) => {
+const Option = ({children, ...props}:props) => {
   return (
-    <option value={value} {...props}>
+    <option {...props}>
       {children}
     </option>
   );

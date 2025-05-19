@@ -1,65 +1,99 @@
 import { useState } from "react";
-import Input from '../components/input/input';
-import Button from '../components/button/button';
+import { SubmitHandler, useForm } from 'react-hook-form'
+import { z } from 'zod'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { REGISTER_GET, REGISTER_DELETE } from '../utils/api'
 import { Variants } from '../utils/enums';
+import Button from '../components/button/button';
+import Input from '../components/input/input';
 import AnimalCard from '../components/animal-card/animal-card';
+import { jsonFormData } from "../utils/types";
+import useCard from "../hooks/useCard";
+import { Clock, Dot, MapPin } from "lucide-react";
+
+const schema = z.object({
+  CPF: z.string().length(11).nonempty(),
+});
+
+type formFields = z.infer<typeof schema>;
 
 const Registros = () => {
-  const [cpf, setCpf] = useState("");
-  const [registros, setRegistros] = useState<any[]>([]);
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting }
+  } = useForm<formFields>({
+    resolver: zodResolver(schema),
+  });
   const [buscou, setBuscou] = useState(false);
+  const [deleting, setDeleting] = useState<boolean>(false);
+  const [cpf, setCpf] = useState<string>("");
+  const { nome, genero, especie, local, data, foto, parametros } = useCard();
 
-  const buscarRegistros = (e: React.FormEvent) => {
-    e.preventDefault();
-    const todos = JSON.parse(localStorage.getItem("registros") || "[]");
-    const encontrados = todos.filter((p: any) => p.cpf === cpf);
-    setRegistros(encontrados);
-    setBuscou(true);
-  };
+  const onSubmit: SubmitHandler<formFields> = async (data) => {
+    try {
+      console.log(data.CPF);
+      const {url, options} = REGISTER_GET(data.CPF); 
+      const response = await fetch(url, options);
+      const json:jsonFormData[]  = await response.json();
+      console.log(json);
+      parametros(json[0].nome, json[0].genero, json[0].especie, json[0].localDesaparecimento, json[0].dataDesaparecimento, json[0].fotografias[0])
+      setCpf(data.CPF);
+      setBuscou(true);
+    } catch (e) {
+      console.error(e);
+      setError("root", {
+        message: "Erro ao procurar"
+      });
+    }
+  }
+
+  const onDelete = async () => {
+    try {
+      setDeleting(true);
+      const {url, options} = REGISTER_DELETE(cpf); 
+      const response = await fetch(url, options);
+      const json  = await response.json();
+      console.log(json);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      <main className="conteudo" style={{ flexGrow: 1, padding: '0 4rem' }}>
-        <section className="secao-pets">
-          <div className="cabecalho-secao" style={{ marginTop: '2rem', marginBottom: '2rem' }}>
-            <h1 className="titulo-secao" style={{ fontSize: '2rem', fontWeight: '600', marginBottom: '0.5rem' }}>
-              Buscar meus registros
-            </h1>
-            <p className="descricao-secao" style={{ color: '#555', fontSize: '1rem' }}>
-              Informe o CPF usado nos cadastros para visualizar seus anúncios.
-            </p>
-          </div>
-
-          <form onSubmit={buscarRegistros} style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
-            <div style={{ flex: 1, minWidth: '250px' }}>
-              <Input label="CPF" placeholder="Digite seu CPF" value={cpf} onChange={(e) => setCpf(e.target.value)} />
-            </div>
-          </form>
-
-          {buscou && (
-            <div className="lista-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-              {registros.length === 0 ? (
-                <div className="estado-vazio">
-                  <p className="mensagem-vazio">Nenhum registro encontrado para este CPF.</p>
+    <main className="size-full">
+      <section className="flex flex-nowrap flex-col px-16">
+        <div className="my-8">
+          <h1 className="text-4xl font-semibold mb-2 text-sky-950">Buscar meus registros</h1>
+          <p className="text-base text-zinc-500">
+            Informe o CPF usado para cadastrar para visualizar seu anúncio.
+          </p>
+        </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-nowrap flex-row items-center gap-4 mb-8">
+          <Input error={errors.CPF?.message} placeholder="Digite seu CPF" {...register('CPF')} />
+          <Button disabled={isSubmitting} variant={Variants.SECONDARY}>
+            {isSubmitting ? "Carregando..." : "Procurar"}
+          </Button>
+        </form>
+        <div className="flex flex-nowrap flex-col gap-8">
+            {
+              buscou ? (
+                <div className='flex flex-nowrap flex-row justify-between items-center gap-4 p-4 w-full rounded-lg bg-slate-200 shadow-lg'>
+                  <AnimalCard image={foto}  name={nome} sex={genero} species={especie} local={local} date={new Date(data).toLocaleString("pt-BR",{ year: 'numeric', month: 'long', day: 'numeric' })} />
+                  <Button disabled={deleting} onClick={onDelete} variant={Variants.DESTRUCTIVE}>
+                      {deleting ? "Carregando..." : "Desativar"}
+                  </Button>
                 </div>
               ) : (
-                registros.map((pet, i) => (
-                  <AnimalCard
-                    key={i}
-                    name={pet.nome}
-                    sex={pet.sexo}
-                    species={pet.especie}
-                    local={pet.local || pet.endereco || "Local não informado"}
-                    date={pet.horario || new Date(pet.createdAt || '').toLocaleString("pt-BR")}
-                    image={pet.imagem}
-                  />
-                ))
-              )}
-            </div>
-          )}
-        </section>
-      </main>
-    </div>
+                <p className="text-zinc-500">Nenhum registro encontrado para este CPF.</p>
+              )
+            }
+          </div>
+      </section>
+    </main>
   );
 };
 
