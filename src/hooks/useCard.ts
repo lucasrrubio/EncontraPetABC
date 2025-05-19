@@ -1,8 +1,6 @@
 import React from 'react'
 
-const useCard = () => {
-  
-
+const useCard = () => {  
   const [nome, setNome] = React.useState<string>('');
   const [genero, setgenero] = React.useState<string>('');
   const [especie, setespecie] = React.useState<string>('');
