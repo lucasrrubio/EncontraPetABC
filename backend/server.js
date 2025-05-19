@@ -50,68 +50,6 @@ mongoose.connect(process.env.MONGO_URI, {
   await Animal.deleteMany({});
   await Contato.deleteMany({});
   await Publicacao.deleteMany({});
-
-    // Criação de contatos
-  const contato1 = await Contato.create({
-    nome: "Fulana da Silva",
-    telefone: "11922223333",
-    CPF: "111.222.333-00"
-  });
-
-  const contato2 = await Contato.create({
-    nome: "João Souza",
-    telefone: "11888887777",
-    CPF: "987.654.321-00"
-  });
-
-  // Criação de publicações
-  const pub1 = await Publicacao.create({
-    status: "perdido"
-  });
-
-  const pub2 = await Publicacao.create({
-    status: "encontrado"
-  });
-
-  // Criação de animais
-  const animal1 = await Animal.create({
-    especie: "cachorro",
-    raca: "Labrador",
-    genero: "macho",
-    nome: "Thor",
-    cor: "preto",
-    corDosOlhos: "castanho",
-    porte: "grande",
-    descricao: "Muito amigável, atende por 'Thor'",
-    idade: "Adulto",
-    dataDesaparecimento: new Date("2025-05-01"),
-    localDesaparecimento: "Parque Ibirapuera, São Paulo",
-    pontoDeReferencia: "Próximo ao lago",
-    fotografias: ["https://exemplo.com/foto1.jpg"],
-    contato: contato1._id,
-    publicacao: pub1._id
-  });
-
-  const animal2 = await Animal.create({
-    especie: "gato",
-    raca: "Siamês",
-    genero: "fêmea",
-    nome: "Luna",
-    cor: "bege",
-    corDosOlhos: "azul",
-    porte: "pequeno",
-    descricao: "Usa coleira azul com pingente de estrela",
-    idade: "Jovem",
-    dataDesaparecimento: new Date("2025-04-25"),
-    localDesaparecimento: "Rua Gaivota, Moema",
-    pontoDeReferencia: "Perto da padaria Bella Paulista",
-    fotografias: ["https://exemplo.com/foto2.jpg"],
-    contato: contato2._id,
-    publicacao: pub2._id
-  });
-
-  console.log("Banco de dados populado com sucesso!");
-
 })
 .catch(err => {
   console.error("Erro ao conectar ao MongoDB:", err);
