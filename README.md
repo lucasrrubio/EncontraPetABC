@@ -1,54 +1,73 @@
-# React + TypeScript + Vite
+# EncontraPetABC - Guia de Instalação
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Pré-requisitos
+- Node.js (versão 18 ou superior)
+- npm (versão 9 ou superior)
+- MongoDB (instalação local ou via Docker)
+- Git (opcional para clonar o repositório)
 
-Currently, two official plugins are available:
+## Como Rodar o Projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 1. Baixar o Projeto
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+#### Opção 1: Via Git
+```
+git clone https://github.com/seu-usuario/EncontraPetABC.git
+cd EncontraPetABC
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+#### Opção 2: Via Download ZIP
+1. Acesse o repositório no GitHub
+2. Clique no botão "Code" e selecione "Download ZIP"
+3. Extraia o arquivo baixado
+4. Navegue até a pasta extraída no terminal
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 2. Instalar e Configurar o MongoDB
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+#### Usando Docker (recomendado)
 ```
+docker run --name mongodb -d -p 27017:27017 mongo
+```
+
+#### Instalação Nativa (Linux Ubuntu/Debian)
+```
+sudo apt update && sudo apt install -y mongodb-org
+sudo systemctl start mongod
+```
+
+### 3. Configurar o Backend
+```
+cd backend
+npm install
+npm run dev
+```
+O backend estará disponível em: http://localhost:5000
+
+### 4. Configurar o Frontend
+```
+cd ..
+npm install
+npm run dev
+```
+O frontend estará disponível em: http://localhost:5173
+
+## Verificação da Instalação
+
+1. Backend: Acesse http://localhost:5000/animais/perdidos no navegador
+   - Deve retornar um JSON com animais perdidos (ou array vazio se não houver dados)
+
+2. Frontend: Acesse http://localhost:5173 para visualizar a aplicação
+
+
+## Estrutura do Projeto
+```
+EncontraPetABC/
+├── backend/          # API Node.js + MongoDB
+├── frontend/         # Aplicação React
+├── .gitignore
+├── README.md
+└── ...
+
+Dica: Para desenvolvimento, mantenha dois terminais abertos:
+- Um para o backend (npm run dev no diretório backend)
+- Outro para o frontend (npm run dev no diretório raiz)
