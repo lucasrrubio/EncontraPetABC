@@ -40,10 +40,10 @@ const Encontrados = () => {
         <section className="secao-pets">
           <div className="cabecalho-secao" style={{ marginTop: '2rem', marginBottom: '2rem' }}>
             <h1 className="titulo-secao" style={{ fontSize: '2rem', fontWeight: '600', marginBottom: '0.5rem' }}>
-              Pets Encontrados
+              Pets Perdidos
             </h1>
             <p className="descricao-secao" style={{ color: '#555', fontSize: '1rem' }}>
-              Veja abaixo os pets que foram reportados como encontrados recentemente.
+              Veja abaixo os pets encontrados e cadastrados recentemente.
             </p>
           </div>
 
@@ -51,27 +51,31 @@ const Encontrados = () => {
             <div style={{ flex: 1, minWidth: '250px' }}>
               <Input label="Buscar" placeholder="Buscar por nome ou local..." />
             </div>
-            <LinkWrapper to="/encontrados/cadastrar" variant={Variants.PRIMARY}>
-              Cadastrar novo pet
-            </LinkWrapper>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <Button variant={Variants.SECONDARY}>Filtros</Button>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <Button variant={Variants.SECONDARY}>Ordenar por</Button>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <LinkWrapper to="/perdidos/cadastrar" variant={Variants.PRIMARY}>
+                Cadastrar novo pet
+              </LinkWrapper>
+            </div>
           </div>
 
           <div className="lista-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-            {data && data.map((animal) => {
-              console.log("Animal renderizado:", animal); 
-              return (
-                <AnimalCard
-                  key={animal._id}
-                  name={animal.nome}
-                  sex={animal.genero}
-                  species={animal.especie}
-                  local={animal.localDesaparecimento}
-                  date={new Date(animal.dataDesaparecimento).toLocaleString("pt-BR", { year: 'numeric', month: 'long', day: 'numeric' })}
-                  image={animal.fotografias[0]}
-                  onClick={() => abrirDetalhesAnimal(animal._id)} 
-                />
-              );
-            })}
+            {data && data.map(({nome, genero, especie, localDesaparecimento, dataDesaparecimento, image, publicacao}: jsonData) => (
+              <AnimalCard
+                key = {publicacao.id}
+                name={nome}
+                sex={genero}
+                species={especie}
+                local={localDesaparecimento}
+                date={new Date(dataDesaparecimento).toLocaleString("pt-BR")}
+                image={image}
+              />))
+            }
           </div>
 
           {animalSelecionado && (

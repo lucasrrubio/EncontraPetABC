@@ -9,7 +9,7 @@ const AnimalCard = ({ name, sex, species, local, date, image, ...props }: props)
   const [foto, setFoto] = React.useState(Louro);
 
   React.useEffect(() => {
-    setFoto(image);
+    setFoto(image || Louro);
   }, [foto, image])
 
   return (

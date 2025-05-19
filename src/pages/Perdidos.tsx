@@ -1,6 +1,5 @@
 import React from 'react';
 import Input from '../components/input/input';
-import Button from '../components/button/button';
 import LinkWrapper from '../components/link/link-wrapper';
 import AnimalCard from '../components/animal-card/animal-card';
 import useFetch from '../hooks/useFetch';
@@ -57,7 +56,7 @@ const Perdidos = () => {
           </div>
 
           <div className="lista-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-            {data && data.map((animal) => {
+            {data && data.map((animal:any) => {
               console.log("Animal renderizado:", animal); 
               return (
                 <AnimalCard
