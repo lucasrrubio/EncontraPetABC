@@ -41,6 +41,7 @@ const AnimalModal: React.FC<Props> = ({ animal, onClose }) => {
         <p><strong>Data de Desaparecimento:</strong> {animal.dataDesaparecimento ? new Date(animal.dataDesaparecimento).toLocaleDateString("pt-BR") : 'Não informada'}</p>
         <p><strong>Local do Desaparecimento:</strong> {animal.localDesaparecimento || 'Não informado'}</p>
         <p><strong>Ponto de Referência:</strong> {animal.pontoDeReferencia || 'Não informado'}</p>
+        <p><strong>Contato:</strong> {animal.contato.telefone || 'Não informado'}</p>
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
 import React from 'react';
 import Input from '../components/input/input';
-import Button from '../components/button/button';
 import LinkWrapper from '../components/link/link-wrapper';
 import AnimalCard from '../components/animal-card/animal-card';
 import useFetch from '../hooks/useFetch';
@@ -51,16 +50,14 @@ const Perdidos = () => {
             <div style={{ flex: 1, minWidth: '250px' }}>
               <Input label="Buscar" placeholder="Buscar por nome ou local..." />
             </div>
-            <Button variant={Variants.SECONDARY}>Filtros</Button>
-            <Button variant={Variants.SECONDARY}>Ordenar por</Button>
             <LinkWrapper to="/perdidos/cadastrar" variant={Variants.PRIMARY}>
               Cadastrar novo pet
             </LinkWrapper>
           </div>
 
           <div className="lista-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-            {data && data.map((animal) => {
-              console.log("Animal renderizado:", animal); // 👈 Debug
+            {data && data.map((animal:any) => {
+              console.log("Animal renderizado:", animal); 
               return (
                 <AnimalCard
                   key={animal._id}
@@ -68,9 +65,9 @@ const Perdidos = () => {
                   sex={animal.genero}
                   species={animal.especie}
                   local={animal.localDesaparecimento}
-                  date={new Date(animal.dataDesaparecimento).toLocaleString("pt-BR")}
-                  image={animal.image}
-                  onClick={() => abrirDetalhesAnimal(animal._id)} // ✅ Agora usa o _id correto!
+                  date={new Date(animal.dataDesaparecimento).toLocaleString("pt-BR", { year: 'numeric', month: 'long', day: 'numeric' })}
+                  image={animal.fotografias[0]}
+                  onClick={() => abrirDetalhesAnimal(animal._id)} 
                 />
               );
             })}

@@ -9,6 +9,7 @@ export type Animal = {
 
 type publicacao = {
   id: number,
+  status: string,
 }
 
 export type jsonData = {
@@ -17,7 +18,7 @@ export type jsonData = {
   especie: string,
   localDesaparecimento: string,
   dataDesaparecimento: string,
-  image: string,
+  fotografias: string[],
   publicacao: publicacao,
 }
 

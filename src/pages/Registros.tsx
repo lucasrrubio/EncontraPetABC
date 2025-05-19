@@ -2,14 +2,13 @@ import { useState } from "react";
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { FORM_POST, REGISTER_GET } from '../utils/api'
+import { REGISTER_GET, REGISTER_DELETE } from '../utils/api'
 import { Variants } from '../utils/enums';
 import Button from '../components/button/button';
 import Input from '../components/input/input';
 import AnimalCard from '../components/animal-card/animal-card';
 import { jsonFormData } from "../utils/types";
 import useCard from "../hooks/useCard";
-import { Clock, Dot, MapPin } from "lucide-react";
 
 const schema = z.object({
   CPF: z.string().length(11).nonempty(),
@@ -27,24 +26,41 @@ const Registros = () => {
     resolver: zodResolver(schema),
   });
   const [buscou, setBuscou] = useState(false);
+  const [deleting, setDeleting] = useState<boolean>(false);
+  const [cpf, setCpf] = useState<string>("");
   const { nome, genero, especie, local, data, foto, parametros } = useCard();
 
   const onSubmit: SubmitHandler<formFields> = async (data) => {
-      try {
-        console.log(data.CPF);
-        const {url, options} = REGISTER_GET(data.CPF); 
-        const response = await fetch(url, options);
-        const json:jsonFormData[]  = await response.json();
-        console.log(json);
-        parametros(json[0].nome, json[0].genero, json[0].especie, json[0].localDesaparecimento, json[0].dataDesaparecimento, json[0].fotografias[0])
-        setBuscou(true);
-      } catch (e) {
-        console.error(e);
-        setError("root", {
-          message: "Erro ao procurar"
-        });
-      }
+    try {
+      console.log(data.CPF);
+      const {url, options} = REGISTER_GET(data.CPF); 
+      const response = await fetch(url, options);
+      const json:jsonFormData[]  = await response.json();
+      console.log(json);
+      parametros(json[0].nome, json[0].genero, json[0].especie, json[0].localDesaparecimento, json[0].dataDesaparecimento, json[0].fotografias[0])
+      setCpf(data.CPF);
+      setBuscou(true);
+    } catch (e) {
+      console.error(e);
+      setError("root", {
+        message: "Erro ao procurar"
+      });
     }
+  }
+
+  const onDelete = async () => {
+    try {
+      setDeleting(true);
+      const {url, options} = REGISTER_DELETE(cpf); 
+      const response = await fetch(url, options);
+      const json  = await response.json();
+      console.log(json);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   return (
     <main className="size-full">
@@ -63,33 +79,15 @@ const Registros = () => {
         </form>
         <div className="flex flex-nowrap flex-col gap-8">
             {
-              !buscou ? (
-                <p className="text-zinc-500">Nenhum registro encontrado para este CPF.</p>
-              ) : (
-                <div className='flex flex-nowrap flex-row gap-4 p-4 w-full rounded-lg bg-slate-200 shadow-lg'>
-                  <img src={foto} alt={`foto de ${nome}`} className='rounded-lg' />
-                  <div className='flex flex-nowrap flex-col gap-1 size-full'>
-                    <h1 className='text-gray-900 font-bold leading-6'>{nome}</h1>
-                    <div className='flex flex-nowrap flex-row items-center *:text-gray-500 *:text-xs *:font-medium'>
-                      <p>{especie}</p>
-                      <Dot className='stroke-gray-500' />
-                      <p>{genero}</p>
-                    </div>
-                    <div className='flex flex-wrap flex-row justify-between *:flex *:flex-nowrap *:flex-row *:gap-1 *:items-center *:text-gray-900'>
-                      <div>
-                        <MapPin size={16} className='stroke-gray-500' />
-                        <p>{local}</p>
-                      </div>
-                      <div>
-                        <Clock size={16} className='stroke-gray-500' />
-                        <p>{data}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <Button disabled={isSubmitting} variant={Variants.DESTRUCTIVE}>
-                      {isSubmitting ? "Carregando..." : "Desativar"}
+              buscou ? (
+                <div className='flex flex-nowrap flex-row justify-between items-center gap-4 p-4 w-full rounded-lg bg-slate-200 shadow-lg'>
+                  <AnimalCard image={foto}  name={nome} sex={genero} species={especie} local={local} date={new Date(data).toLocaleString("pt-BR",{ year: 'numeric', month: 'long', day: 'numeric' })} />
+                  <Button disabled={deleting} onClick={onDelete} variant={Variants.DESTRUCTIVE}>
+                      {deleting ? "Carregando..." : "Desativar"}
                   </Button>
-                </div>  
+                </div>
+              ) : (
+                <p className="text-zinc-500">Nenhum registro encontrado para este CPF.</p>
               )
             }
           </div>
