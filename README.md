@@ -1,4 +1,23 @@
-# EncontraPetABC - Guia de Instalação
+#  EncontraPetABC
+
+> Plataforma web desenvolvida para auxiliar na localização de pets perdidos e promover a adoção na região do ABC Paulista.
+
+## Sobre o Projeto
+O EncontraPetABC é um sistema web integrado (Frontend em React e Backend em Node.js com MongoDB) que visa conectar tutores a animais perdidos e facilitar processos de adoção.
+
+Este projeto foi desenvolvido de forma colaborativa como requisito acadêmico para a disciplina de **Programação Web** (2025.Q1) na **Universidade Federal do ABC (UFABC)**.
+
+### Colaboradores
+Projeto desenvolvido em equipe por:
+* [Lucas Rubio](https://github.com/lucasrrubio)
+* [Amanda Magalhães](https://github.com/amandamaga)
+* [Felipe Moya](https://github.com/mOwOya)
+* [Lucas Pelic](https://github.com/lopelic)
+* [Lucas Chiang](https://github.com/lpchiang)
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Guia de Instalação
 
 ## Pré-requisitos
 - Node.js (versão 18 ou superior)
